@@ -1,0 +1,8 @@
+port_id,charge_type,value_low,value_high,unit,confidence,source_id,notes
+TEMA,vessel_berthing,15000,15000,usd_per_call,low,tribune,"Industry (Shipping Association of Nigeria) estimate"
+LOME,vessel_berthing,26000,26000,usd_per_call,low,san,"Industry estimate"
+COTONOU,vessel_berthing,27000,27000,usd_per_call,low,san,"Industry estimate"
+ABIDJAN,vessel_berthing,60000,60000,usd_per_call,low,san,"Industry estimate"
+LAGOS,vessel_berthing,150000,200000,usd_per_call,low,guardian,"Rose from ~$150k to ~$200k after NPA 15% fee hike (industry estimate)"
+LAGOS,clearance_per_teu,2500,5000,usd_per_teu,low,vanguard,"Total clearance cost per TEU; ~179% above neighbours"
+COTONOU,clearance_per_teu,600,1200,usd_per_teu,low,vanguard,"Benin total clearance cost per TEU"

@@ -1,0 +1,846 @@
+{
+  "generated": "2026-12-01",
+  "ports": [
+    {
+      "port_id": "LOME",
+      "port_name": "Port of Lome",
+      "country": "Togo",
+      "city": "Lome",
+      "latitude": 6.1319,
+      "longitude": 1.292,
+      "role": "transshipment",
+      "main_operators": "TIL (MSC), China Merchants (LCT)",
+      "max_draft_m": 18.6,
+      "design_capacity_teu": 2500000,
+      "status": "operational",
+      "notes": "Deepest container hub in West Africa; access channel dredged to 18.6m Sept 2025; ~80% of volume is transshipment"
+    },
+    {
+      "port_id": "TEMA",
+      "port_name": "Port of Tema",
+      "country": "Ghana",
+      "city": "Tema",
+      "latitude": 5.63,
+      "longitude": -0.01,
+      "role": "gateway",
+      "main_operators": "Meridian Port Services (APM Terminals / AGL / GPHA)",
+      "max_draft_m": 16.0,
+      "design_capacity_teu": 3500000,
+      "status": "operational",
+      "notes": "MPS Terminal 3; Phases 1&2 expansion commissioned Nov 2025; 1.4km quay, 4 deep berths, vessels up to 18000 TEU"
+    },
+    {
+      "port_id": "ABIDJAN",
+      "port_name": "Port of Abidjan",
+      "country": "Cote d'Ivoire",
+      "city": "Abidjan",
+      "latitude": 5.28,
+      "longitude": -4.01,
+      "role": "gateway",
+      "main_operators": "AGL, MSC (TC2)",
+      "max_draft_m": 16.0,
+      "design_capacity_teu": 2800000,
+      "status": "operational",
+      "notes": "Second container terminal TC2 opened Nov 2022 ($993m); handles vessels up to 14000 TEU; target 2M TEU by 2027"
+    },
+    {
+      "port_id": "DAKAR",
+      "port_name": "Port of Dakar",
+      "country": "Senegal",
+      "city": "Dakar",
+      "latitude": 14.67,
+      "longitude": -17.42,
+      "role": "gateway",
+      "main_operators": "DP World",
+      "max_draft_m": 13.0,
+      "design_capacity_teu": 1200000,
+      "status": "operational",
+      "notes": "DP World terminal; new Port of Ndayane ($1.13bn, 1.2M TEU phase 1) under development"
+    },
+    {
+      "port_id": "LAGOS",
+      "port_name": "Lagos Port Complex (Apapa + Tin Can)",
+      "country": "Nigeria",
+      "city": "Lagos",
+      "latitude": 6.44,
+      "longitude": 3.37,
+      "role": "gateway",
+      "main_operators": "APM Terminals, TICT, others",
+      "max_draft_m": 13.5,
+      "design_capacity_teu": 2000000,
+      "status": "operational",
+      "notes": "Historically West Africa's busiest; chronic congestion, high charges; port-level TEU not consistently published"
+    },
+    {
+      "port_id": "LEKKI",
+      "port_name": "Lekki Deep Sea Port",
+      "country": "Nigeria",
+      "city": "Lagos",
+      "latitude": 6.43,
+      "longitude": 4.01,
+      "role": "gateway",
+      "main_operators": "Lekki Freeport Terminal (CMA CGM)",
+      "max_draft_m": 16.5,
+      "design_capacity_teu": 1200000,
+      "status": "operational",
+      "notes": "Opened April 2023; deepest in Nigeria; container terminal 1.2M TEU, overall port expandable to ~6M TEU"
+    },
+    {
+      "port_id": "COTONOU",
+      "port_name": "Port of Cotonou",
+      "country": "Benin",
+      "city": "Cotonou",
+      "latitude": 6.35,
+      "longitude": 2.43,
+      "role": "gateway",
+      "main_operators": "Port of Antwerp International",
+      "max_draft_m": 15.0,
+      "design_capacity_teu": 1500000,
+      "status": "operational",
+      "notes": "Key transit gateway for Niger; single-window reforms cut dwell times sharply"
+    },
+    {
+      "port_id": "TANGERMED",
+      "port_name": "Tanger Med",
+      "country": "Morocco",
+      "city": "Tangier",
+      "latitude": 35.88,
+      "longitude": -5.5,
+      "role": "transshipment",
+      "main_operators": "APM Terminals, Eurogate, Marsa Maroc",
+      "max_draft_m": 18.0,
+      "design_capacity_teu": 9000000,
+      "status": "operational",
+      "notes": "Context port - Africa's busiest; 11.1M TEU in 2025; not West Africa"
+    },
+    {
+      "port_id": "DURBAN",
+      "port_name": "Port of Durban",
+      "country": "South Africa",
+      "city": "Durban",
+      "latitude": -29.87,
+      "longitude": 31.03,
+      "role": "gateway",
+      "main_operators": "Transnet",
+      "max_draft_m": 12.8,
+      "design_capacity_teu": 2900000,
+      "status": "operational",
+      "notes": "Context port - largest in Southern Africa but ranked last in CPPI 2024 for efficiency"
+    }
+  ],
+  "throughput": [
+    {
+      "port_id": "ABIDJAN",
+      "year": 2022,
+      "teu": 800000,
+      "confidence": "low",
+      "source_id": "ecofin",
+      "notes": "Approx; 2024 reported as 'almost double 2022'"
+    },
+    {
+      "port_id": "ABIDJAN",
+      "year": 2024,
+      "teu": 1600000,
+      "confidence": "medium",
+      "source_id": "ecofin",
+      "notes": "Ecofin Agency / Autonomous Port of Abidjan"
+    },
+    {
+      "port_id": "ABIDJAN",
+      "year": 2025,
+      "teu": 1700000,
+      "confidence": "medium",
+      "source_id": "modernghana",
+      "notes": "Industry data cited by Modern Ghana"
+    },
+    {
+      "port_id": "DAKAR",
+      "year": 2008,
+      "teu": 265000,
+      "confidence": "high",
+      "source_id": "dpworld",
+      "notes": "DP World baseline"
+    },
+    {
+      "port_id": "DAKAR",
+      "year": 2022,
+      "teu": 738000,
+      "confidence": "high",
+      "source_id": "dpworld",
+      "notes": "DP World Dakar terminal"
+    },
+    {
+      "port_id": "DAKAR",
+      "year": 2025,
+      "teu": 850000,
+      "confidence": "medium",
+      "source_id": "theloadstar",
+      "notes": "DP World Dakar terminal (The Loadstar)"
+    },
+    {
+      "port_id": "DURBAN",
+      "year": 2025,
+      "teu": 4473000,
+      "confidence": "medium",
+      "source_id": "lloyds",
+      "notes": "Context; South Africa national ~4.47M TEU"
+    },
+    {
+      "port_id": "LAGOS",
+      "year": 2023,
+      "teu": 1566162,
+      "confidence": "low",
+      "source_id": "npcc",
+      "notes": "Nigeria NATIONAL container total (all ports), not Lagos-only; port-level split not consistently published"
+    },
+    {
+      "port_id": "LEKKI",
+      "year": 2024,
+      "teu": 284297,
+      "confidence": "high",
+      "source_id": "businessday",
+      "notes": "Lekki Freeport Terminal official (first full year)"
+    },
+    {
+      "port_id": "LEKKI",
+      "year": 2025,
+      "teu": 503443,
+      "confidence": "high",
+      "source_id": "businessday",
+      "notes": "Lekki Freeport Terminal official (+77% YoY)"
+    },
+    {
+      "port_id": "LOME",
+      "year": 2022,
+      "teu": 1952879,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Lloyd's List Top 100"
+    },
+    {
+      "port_id": "LOME",
+      "year": 2023,
+      "teu": 1907439,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Lloyd's List Top 100 (-2.3% YoY)"
+    },
+    {
+      "port_id": "LOME",
+      "year": 2024,
+      "teu": 2060435,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Lloyd's List Top 100 (+8% YoY)"
+    },
+    {
+      "port_id": "LOME",
+      "year": 2025,
+      "teu": 2417684,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Lloyd's List Top 100 (+17.3% YoY)"
+    },
+    {
+      "port_id": "TANGERMED",
+      "year": 2024,
+      "teu": 10240000,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Context"
+    },
+    {
+      "port_id": "TANGERMED",
+      "year": 2025,
+      "teu": 11106164,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Context (+8.4% YoY), 16th globally"
+    },
+    {
+      "port_id": "TEMA",
+      "year": 2024,
+      "teu": 1701246,
+      "confidence": "high",
+      "source_id": "gpha",
+      "notes": "GPHA national container total (Tema 1,668,688 + Takoradi 32,558)"
+    },
+    {
+      "port_id": "TEMA",
+      "year": 2025,
+      "teu": 2290531,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Lloyd's List Top 100 debut (+34.6% YoY); MPS Terminal 3 alone passed 2M TEU"
+    }
+  ],
+  "cppi": [
+    {
+      "port_id": "DAKAR",
+      "year": 2023,
+      "cppi_score": -82,
+      "global_rank": null,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "World Bank / S&P Global CPPI"
+    },
+    {
+      "port_id": "DAKAR",
+      "year": 2024,
+      "cppi_score": 23,
+      "global_rank": 82,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Highest-ranked port in sub-Saharan Africa 2024; global rank reported 82-108 across secondary sources"
+    },
+    {
+      "port_id": "DURBAN",
+      "year": 2024,
+      "cppi_score": null,
+      "global_rank": 403,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Context - ranked last of 403 ports globally"
+    },
+    {
+      "port_id": "LAGOS",
+      "year": 2020,
+      "cppi_score": -61,
+      "global_rank": null,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Lagos Port (Apapa)"
+    },
+    {
+      "port_id": "LAGOS",
+      "year": 2025,
+      "cppi_score": -26,
+      "global_rank": null,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Improved +35 points 2020-2025; among world's 20 most improved (12th)"
+    },
+    {
+      "port_id": "TANGERMED",
+      "year": 2024,
+      "cppi_score": null,
+      "global_rank": 17,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Context - 17th globally (Lloyd's/CPPI blended)"
+    },
+    {
+      "port_id": "TINCAN",
+      "year": 2020,
+      "cppi_score": -68,
+      "global_rank": null,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Tin Can Island Port"
+    },
+    {
+      "port_id": "TINCAN",
+      "year": 2023,
+      "cppi_score": null,
+      "global_rank": 354,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Ranked 354th of 405 globally in CPPI 2023"
+    },
+    {
+      "port_id": "TINCAN",
+      "year": 2025,
+      "cppi_score": -26,
+      "global_rank": null,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Improved +42 points 2020-2025; among world's 20 most improved (10th)"
+    }
+  ],
+  "efficiency": [
+    {
+      "port_id": "LOME",
+      "metric": "vessel_turnaround",
+      "value_low": 3,
+      "value_high": 4,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "dailytrust",
+      "notes": "Regional benchmark cited by industry"
+    },
+    {
+      "port_id": "LOME",
+      "metric": "cargo_dwell",
+      "value_low": 3,
+      "value_high": 7,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "businessday",
+      "notes": "Fell from ~22 days to ~3 days with technology/LCT"
+    },
+    {
+      "port_id": "TEMA",
+      "metric": "vessel_turnaround",
+      "value_low": 3,
+      "value_high": 4,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "dailytrust",
+      "notes": "Best-performing terminal in West/Central Africa (APM/MPS)"
+    },
+    {
+      "port_id": "TEMA",
+      "metric": "cargo_dwell",
+      "value_low": 7,
+      "value_high": 15,
+      "unit": "days",
+      "confidence": "low",
+      "source_id": "businessday",
+      "notes": "Cut from 24 days to ~15; further improved with MPS Terminal 3"
+    },
+    {
+      "port_id": "DAKAR",
+      "metric": "vessel_wait",
+      "value_low": 0,
+      "value_high": 2,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "theloadstar",
+      "notes": "DP World cut vessel wait from 35 hours to near zero"
+    },
+    {
+      "port_id": "LAGOS",
+      "metric": "vessel_turnaround",
+      "value_low": 6,
+      "value_high": 6,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "jmr_study",
+      "notes": "Apapa mean vessel turnaround ~6.36 days (academic study)"
+    },
+    {
+      "port_id": "LAGOS",
+      "metric": "vessel_wait",
+      "value_low": 20,
+      "value_high": 30,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "businessday",
+      "notes": "Peak congestion: vessels waiting 20-30 days for berth at Apapa"
+    },
+    {
+      "port_id": "LAGOS",
+      "metric": "cargo_dwell",
+      "value_low": 20,
+      "value_high": 30,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "tresor",
+      "notes": "Containers immobilised up to ~30 days vs ~12 at Cotonou"
+    },
+    {
+      "port_id": "COTONOU",
+      "metric": "cargo_dwell",
+      "value_low": 7,
+      "value_high": 12,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "tresor",
+      "notes": "~7 days post single-window reform; ~12 days per French Treasury"
+    }
+  ],
+  "charges": [
+    {
+      "port_id": "TEMA",
+      "charge_type": "vessel_berthing",
+      "value_low": 15000,
+      "value_high": 15000,
+      "unit": "usd_per_call",
+      "confidence": "low",
+      "source_id": "tribune",
+      "notes": "Industry (Shipping Association of Nigeria) estimate"
+    },
+    {
+      "port_id": "LOME",
+      "charge_type": "vessel_berthing",
+      "value_low": 26000,
+      "value_high": 26000,
+      "unit": "usd_per_call",
+      "confidence": "low",
+      "source_id": "san",
+      "notes": "Industry estimate"
+    },
+    {
+      "port_id": "COTONOU",
+      "charge_type": "vessel_berthing",
+      "value_low": 27000,
+      "value_high": 27000,
+      "unit": "usd_per_call",
+      "confidence": "low",
+      "source_id": "san",
+      "notes": "Industry estimate"
+    },
+    {
+      "port_id": "ABIDJAN",
+      "charge_type": "vessel_berthing",
+      "value_low": 60000,
+      "value_high": 60000,
+      "unit": "usd_per_call",
+      "confidence": "low",
+      "source_id": "san",
+      "notes": "Industry estimate"
+    },
+    {
+      "port_id": "LAGOS",
+      "charge_type": "vessel_berthing",
+      "value_low": 150000,
+      "value_high": 200000,
+      "unit": "usd_per_call",
+      "confidence": "low",
+      "source_id": "guardian",
+      "notes": "Rose from ~$150k to ~$200k after NPA 15% fee hike (industry estimate)"
+    },
+    {
+      "port_id": "LAGOS",
+      "charge_type": "clearance_per_teu",
+      "value_low": 2500,
+      "value_high": 5000,
+      "unit": "usd_per_teu",
+      "confidence": "low",
+      "source_id": "vanguard",
+      "notes": "Total clearance cost per TEU; ~179% above neighbours"
+    },
+    {
+      "port_id": "COTONOU",
+      "charge_type": "clearance_per_teu",
+      "value_low": 600,
+      "value_high": 1200,
+      "unit": "usd_per_teu",
+      "confidence": "low",
+      "source_id": "vanguard",
+      "notes": "Benin total clearance cost per TEU"
+    }
+  ],
+  "corridors": [
+    {
+      "landlocked_country": "Burkina Faso",
+      "port_id": "LOME",
+      "transit_share_pct": 80,
+      "year": 2022,
+      "confidence": "medium",
+      "source_id": "oecd",
+      "notes": "~80% of Lome transit volume destined for Burkina Faso"
+    },
+    {
+      "landlocked_country": "Burkina Faso",
+      "port_id": "ABIDJAN",
+      "transit_share_pct": 76,
+      "year": 2021,
+      "confidence": "medium",
+      "source_id": "oecd",
+      "notes": "Abidjan-Ouagadougou corridor"
+    },
+    {
+      "landlocked_country": "Mali",
+      "port_id": "DAKAR",
+      "transit_share_pct": 92,
+      "year": 2021,
+      "confidence": "medium",
+      "source_id": "oecd",
+      "notes": "Dakar-Bamako corridor; ~2-3M tonnes/yr"
+    },
+    {
+      "landlocked_country": "Niger",
+      "port_id": "COTONOU",
+      "transit_share_pct": 80,
+      "year": 2021,
+      "confidence": "medium",
+      "source_id": "oecd",
+      "notes": "Historically >80% of Cotonou transit destined for Niger (pre-crisis)"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "lloyds",
+      "publisher": "Lloyd's List",
+      "title": "One Hundred Ports (annual rankings)",
+      "url": "https://www.lloydslist.com/one-hundred-container-ports-2026",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "worldbank_cppi",
+      "publisher": "World Bank & S&P Global",
+      "title": "Container Port Performance Index 2020 to 2024",
+      "url": "https://www.worldbank.org/en/topic/transport/publication/cppi-2024",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "gpha",
+      "publisher": "Ghana Ports and Harbours Authority / Citinewsroom",
+      "title": "Ghana container traffic record",
+      "url": "https://www.citinewsroom.com/2025/09/ghanas-container-traffic-hits-record-high-driven-by-tema-port-gpha/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "mps",
+      "publisher": "Meridian Port Services",
+      "title": "MPS surpasses 2 million TEUs",
+      "url": "https://mps-gh.com/2025/11/18/mps-surpasses-2-million-teus-setting-a-new-benchmark-for-west-africas-port-industry/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "ecofin",
+      "publisher": "Ecofin Agency",
+      "title": "Port of Abidjan handles 1.6M TEU in 2024",
+      "url": "https://www.ecofinagency.com/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "modernghana",
+      "publisher": "Modern Ghana",
+      "title": "Tema Port sharpens its edge against Abidjan and Lome",
+      "url": "https://www.modernghana.com/news/1521093/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "dpworld",
+      "publisher": "DP World",
+      "title": "Record throughput at Dakar Container Terminal",
+      "url": "https://www.dpworld.com/en/news/dp-world-achieves-record-throughput-at-dakar",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "theloadstar",
+      "publisher": "The Loadstar",
+      "title": "West African port congestion exposes gaps",
+      "url": "https://theloadstar.com/west-african-port-congestion-exposes-gaps-beyond-terminal-gates/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "businessday",
+      "publisher": "BusinessDay Nigeria",
+      "title": "Lekki Freeport Terminal throughput",
+      "url": "https://businessday.ng/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "npcc",
+      "publisher": "Nigerian Ports Consultative Council",
+      "title": "2023 Ports Performance Report",
+      "url": "https://guardian.ng/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "guardian",
+      "publisher": "The Guardian Nigeria",
+      "title": "NPA 15% hike pushes berthing charges",
+      "url": "https://guardian.ng/news/npas-15-hike-pushes-berthing-charges-to-200000/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "vanguard",
+      "publisher": "Vanguard Nigeria",
+      "title": "Making Nigerian ports competitive",
+      "url": "https://www.vanguardngr.com/2026/06/making-nigerian-ports-competitive/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "tribune",
+      "publisher": "Tribune Online Nigeria",
+      "title": "Reduce tax to make Nigerian ports competitive",
+      "url": "https://tribuneonlineng.com/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "dailytrust",
+      "publisher": "Daily Trust",
+      "title": "Arbitrary charges at ports put importers on edge",
+      "url": "https://dailytrust.com/arbitrary-charges-at-ports-put-importers-on-edge/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "san",
+      "publisher": "Shipping Association of Nigeria",
+      "title": "Port charges comparison (industry)",
+      "url": "https://sweetcrudereports.com/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "tresor",
+      "publisher": "French Treasury (DG Tresor)",
+      "title": "Nigerian ports competitiveness note",
+      "url": "https://www.tresor.economie.gouv.fr/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "oecd",
+      "publisher": "OECD / Sahel and West Africa Club",
+      "title": "Trade flows to Alliance of Sahel States",
+      "url": "https://www.oecd.org/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "jmr_study",
+      "publisher": "Journal of Maritime Research",
+      "title": "Apapa port vessel turnaround analysis",
+      "url": "https://www.jmr.unican.es/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "apmterminals",
+      "publisher": "APM Terminals",
+      "title": "Tema Port expansion",
+      "url": "https://www.apmterminals.com/tema",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "riotimes",
+      "publisher": "Rio Times / Africa Intelligence",
+      "title": "Lome port deepening to 18.6m",
+      "url": "https://www.riotimesonline.com/togo-lome-port-economy-2026/",
+      "access_date": "2026-12-01 00:00:00"
+    }
+  ],
+  "competitiveness": [
+    {
+      "port_id": "LOME",
+      "port_name": "Port of Lome",
+      "country": "Togo",
+      "max_draft_m": 18.6,
+      "teu_latest": 2417684.0,
+      "teu_cagr": 0.07376209055591887,
+      "berth_cost": 26000.0,
+      "cargo_dwell": 5.0,
+      "cppi_score": null,
+      "scale": 100.0,
+      "growth": 0.39979651331064964,
+      "infrastructure": 100.0,
+      "cost": 93.125,
+      "efficiency": 100.0,
+      "competitiveness": 78.7,
+      "dims_covered": 5.0,
+      "dims_total": 5.0
+    },
+    {
+      "port_id": "TEMA",
+      "port_name": "Port of Tema",
+      "country": "Ghana",
+      "max_draft_m": 16.0,
+      "teu_latest": 2290531.0,
+      "teu_cagr": 0.3463843559367663,
+      "berth_cost": 15000.0,
+      "cargo_dwell": 11.0,
+      "cppi_score": null,
+      "scale": 96.55684363919625,
+      "growth": 39.35302999236123,
+      "infrastructure": 53.571428571428555,
+      "cost": 100.0,
+      "efficiency": 70.0,
+      "competitiveness": 73.2,
+      "dims_covered": 5.0,
+      "dims_total": 5.0
+    },
+    {
+      "port_id": "COTONOU",
+      "port_name": "Port of Cotonou",
+      "country": "Benin",
+      "max_draft_m": 15.0,
+      "teu_latest": null,
+      "teu_cagr": null,
+      "berth_cost": 27000.0,
+      "cargo_dwell": 9.5,
+      "cppi_score": null,
+      "scale": null,
+      "growth": null,
+      "infrastructure": 35.7142857142857,
+      "cost": 92.5,
+      "efficiency": 77.5,
+      "competitiveness": 67.8,
+      "dims_covered": 3.0,
+      "dims_total": 5.0
+    },
+    {
+      "port_id": "ABIDJAN",
+      "port_name": "Port of Abidjan",
+      "country": "Cote d'Ivoire",
+      "max_draft_m": 16.0,
+      "teu_latest": 1700000.0,
+      "teu_cagr": 0.28564079532911757,
+      "berth_cost": 60000.0,
+      "cargo_dwell": null,
+      "cppi_score": null,
+      "scale": 77.55509752739492,
+      "growth": 30.673775216918997,
+      "infrastructure": 53.571428571428555,
+      "cost": 71.875,
+      "efficiency": null,
+      "competitiveness": 59.5,
+      "dims_covered": 4.0,
+      "dims_total": 5.0
+    },
+    {
+      "port_id": "LEKKI",
+      "port_name": "Lekki Deep Sea Port",
+      "country": "Nigeria",
+      "max_draft_m": 16.5,
+      "teu_latest": 503443.0,
+      "teu_cagr": 0.7708347256566197,
+      "berth_cost": null,
+      "cargo_dwell": null,
+      "cppi_score": null,
+      "scale": 0.0,
+      "growth": 100.0,
+      "infrastructure": 62.499999999999986,
+      "cost": null,
+      "efficiency": null,
+      "competitiveness": 50.0,
+      "dims_covered": 3.0,
+      "dims_total": 5.0
+    },
+    {
+      "port_id": "DAKAR",
+      "port_name": "Port of Dakar",
+      "country": "Senegal",
+      "max_draft_m": 13.0,
+      "teu_latest": 850000.0,
+      "teu_cagr": 0.07096403192469558,
+      "berth_cost": null,
+      "cargo_dwell": null,
+      "cppi_score": 23.0,
+      "scale": 33.3801271042208,
+      "growth": 0.0,
+      "infrastructure": 0.0,
+      "cost": null,
+      "efficiency": 100.0,
+      "competitiveness": 29.2,
+      "dims_covered": 4.0,
+      "dims_total": 5.0
+    },
+    {
+      "port_id": "LAGOS",
+      "port_name": "Lagos Port Complex (Apapa + Tin Can)",
+      "country": "Nigeria",
+      "max_draft_m": 13.5,
+      "teu_latest": 1566162.0,
+      "teu_cagr": null,
+      "berth_cost": 175000.0,
+      "cargo_dwell": 25.0,
+      "cppi_score": -26.0,
+      "scale": 72.3291412252808,
+      "growth": null,
+      "infrastructure": 8.928571428571425,
+      "cost": 0.0,
+      "efficiency": 0.0,
+      "competitiveness": 24.8,
+      "dims_covered": 4.0,
+      "dims_total": 5.0
+    }
+  ],
+  "weights": {
+    "scale": 0.25,
+    "growth": 0.2,
+    "infrastructure": 0.2,
+    "cost": 0.2,
+    "efficiency": 0.15
+  }
+}

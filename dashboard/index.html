@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>West African Port Intelligence</title>
+<style>
+  :root{
+    --surface-1:#ffffff; --surface-2:#f9f9f9; --text-1:#191919; --text-2:#666666;
+    --grid:#e7e7e7; --baseline:#c2c2c2; --ring:rgba(11,11,11,0.10);
+    --good:#006c10; --warn:#fbb315; --crit:#dc3c3d;
+    --p-LOME:#257de0; --p-TEMA:#f47230; --p-ABIDJAN:#00b894; --p-DAKAR:#f2a600;
+    --p-LAGOS:#ec4647; --p-LEKKI:#6a4ce2; --p-COTONOU:#008a17; --p-CTX:#9c9c9c;
+    --fill-label:#ffffff;
+  }
+  :root[data-theme="dark"]{
+    --surface-1:#191919; --surface-2:#0b0b0b; --text-1:#efefef; --text-2:#9c9c9c;
+    --grid:#303030; --baseline:#474747; --ring:rgba(255,255,255,0.10);
+    --good:#53c556;
+    --p-LOME:#338ced; --p-TEMA:#e76624; --p-ABIDJAN:#00a888; --p-DAKAR:#d28e05;
+    --p-LAGOS:#eb6263; --p-LEKKI:#9887ef; --p-COTONOU:#0aac23; --p-CTX:#777;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--surface-2); color:var(--text-1);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5;
+    -webkit-font-smoothing:antialiased;}
+  a{color:inherit}
+  .wrap{max-width:1120px; margin:0 auto; padding:28px 20px 80px}
+  header.top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap}
+  h1{font-size:26px; margin:0 0 4px; letter-spacing:-0.02em}
+  .sub{color:var(--text-2); font-size:14px; max-width:680px}
+  .meta{color:var(--text-2); font-size:12px; margin-top:8px}
+  .toggle{border:1px solid var(--ring); background:var(--surface-1); color:var(--text-1);
+    border-radius:8px; padding:7px 12px; font-size:13px; cursor:pointer}
+  .legend-conf{display:flex; gap:14px; font-size:12px; color:var(--text-2); margin-top:10px; flex-wrap:wrap}
+  .dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle}
+  .card{background:var(--surface-1); border:1px solid var(--ring); border-radius:14px; padding:20px}
+  .grid-tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:22px 0}
+  .tile .k{font-size:12px; color:var(--text-2); text-transform:uppercase; letter-spacing:0.04em}
+  .tile .v{font-size:30px; font-weight:650; letter-spacing:-0.02em; margin:6px 0 2px}
+  .tile .d{font-size:12.5px; color:var(--text-2)}
+  section{margin-top:30px}
+  h2{font-size:18px; margin:0 0 3px; letter-spacing:-0.01em}
+  .note{font-size:12.5px; color:var(--text-2); margin:0 0 14px}
+  .two{display:grid; grid-template-columns:1.3fr 1fr; gap:18px}
+  .cols2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  svg{display:block; width:100%; height:auto; overflow:visible}
+  .ax{fill:var(--text-2); font-size:11px}
+  .axtitle{fill:var(--text-2); font-size:11px}
+  .gl{stroke:var(--grid); stroke-width:1}
+  .bl{stroke:var(--baseline); stroke-width:1}
+  .val{fill:var(--text-1); font-size:11.5px; font-weight:600}
+  .plabel{fill:var(--text-1); font-size:12px}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--text-2); margin-top:10px}
+  .legend span b{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px}
+  .detail h3{margin:0 0 2px; font-size:16px}
+  .detail .role{font-size:12px; color:var(--text-2); text-transform:uppercase; letter-spacing:0.04em}
+  .kv{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; font-size:13px; margin-top:12px}
+  .kv dt{color:var(--text-2)} .kv dd{margin:0; text-align:right; font-variant-numeric:tabular-nums}
+  .detail .notes{font-size:12.5px; color:var(--text-2); margin-top:12px; border-top:1px solid var(--ring); padding-top:10px}
+  .tip{position:fixed; pointer-events:none; background:var(--surface-1); border:1px solid var(--ring);
+    border-radius:8px; padding:8px 10px; font-size:12px; box-shadow:0 4px 18px rgba(0,0,0,.14);
+    opacity:0; transition:opacity .08s; z-index:50; max-width:240px}
+  .tip .t-h{font-weight:650; margin-bottom:3px}
+  .tip .t-r{color:var(--text-2)}
+  .corr{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+  .corr .c{background:var(--surface-2); border:1px solid var(--ring); border-radius:10px; padding:12px}
+  .corr .c .cc{font-size:13px; font-weight:650}
+  .corr .c .cp{font-size:12px; color:var(--text-2); margin-top:3px}
+  .corr .c .sh{font-size:22px; font-weight:650; margin-top:6px}
+  .src{font-size:12px; color:var(--text-2); columns:2; column-gap:26px}
+  .src a{text-decoration:none; border-bottom:1px solid var(--ring)}
+  .flag{font-size:11px; color:var(--text-2); font-style:italic}
+  .pill{display:inline-block; font-size:10.5px; padding:1px 7px; border-radius:999px; border:1px solid var(--ring); color:var(--text-2); margin-left:6px}
+  footer{margin-top:40px; border-top:1px solid var(--ring); padding-top:18px}
+  @media(max-width:820px){.grid-tiles{grid-template-columns:repeat(2,1fr)} .two,.cols2{grid-template-columns:1fr} .corr{grid-template-columns:repeat(2,1fr)} .src{columns:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>West African Port Intelligence</h1>
+      <div class="sub">How competitive are West Africa's container gateways, and why? A data-driven look at throughput, efficiency, congestion, infrastructure, cost and the landlocked-corridor trade that ties the region together.</div>
+      <div class="meta" id="meta"></div>
+      <div class="legend-conf">
+        <span>Source confidence:</span>
+        <span><i class="dot" style="background:var(--good)"></i>High</span>
+        <span><i class="dot" style="background:var(--warn)"></i>Medium</span>
+        <span><i class="dot" style="background:var(--crit)"></i>Low / indicative</span>
+      </div>
+    </div>
+    <button class="toggle" id="theme">Dark mode</button>
+  </header>
+
+  <div class="grid-tiles" id="tiles"></div>
+
+  <section>
+    <h2>Competitiveness index</h2>
+    <p class="note">A composite 0&ndash;100 score across scale, growth, infrastructure, cost and efficiency, normalised within this peer group. Click a port for its profile. Scores reweight over available data; the badge shows how many of the five dimensions each port has data for.</p>
+    <div class="two">
+      <div class="card"><div id="rankChart"></div></div>
+      <div class="card detail" id="detail"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Throughput trajectory <span class="pill">container TEU</span></h2>
+    <p class="note">Annual container throughput for the main Gulf of Guinea hubs plus Dakar. Lom&eacute; and Tema have pulled clear of the two-million-TEU line; Lekki is small but climbing fastest.</p>
+    <div class="card"><div id="trendChart"></div><div class="legend" id="trendLegend"></div></div>
+  </section>
+
+  <section>
+    <h2>Where the ports sit <span class="pill">schematic</span></h2>
+    <p class="note">Positioned by coordinates, sized by latest throughput. Six hubs cluster along a ~1,000km Gulf of Guinea arc; Dakar sits far to the northwest, anchoring the Mali corridor. Not a geographic basemap.</p>
+    <div class="card"><div id="mapChart"></div></div>
+  </section>
+
+  <div class="cols2">
+    <section style="margin-top:30px">
+      <h2>Cost to call <span class="pill">indicative</span></h2>
+      <p class="note">Vessel berthing charge per call. Figures are shipping-industry estimates, not audited tariffs &mdash; treat as directional.</p>
+      <div class="card"><div id="costChart"></div></div>
+    </section>
+    <section style="margin-top:30px">
+      <h2>Time in port</h2>
+      <p class="note">Reported cargo dwell-time ranges (days). Lower is better. Lagos sits far above regional peers.</p>
+      <div class="card"><div id="dwellChart"></div></div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Landlocked corridor dependence</h2>
+    <p class="note">Which coastal port each Sahel economy leans on for transit trade. These shares are shifting fast since Mali, Burkina Faso and Niger left ECOWAS in January 2025.</p>
+    <div class="corr" id="corr"></div>
+  </section>
+
+  <footer>
+    <h2 style="font-size:15px">Sources &amp; limitations</h2>
+    <p class="note">Assembled from public reporting; every figure in the dataset carries a confidence flag and a source. This is an analyst's working dataset, not an official statistical product. Key caveats: Lagos port-level TEU is proxied from a national total (Nigeria does not publish a consistent split); cost figures are industry estimates; efficiency and cost data are of mixed vintage. See the project methodology notes for the full treatment.</p>
+    <div class="src" id="sources"></div>
+  </footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script id="data" type="application/json">{
+  "generated": "2026-12-01",
+  "ports": [
+    {
+      "port_id": "LOME",
+      "port_name": "Port of Lome",
+      "country": "Togo",
+      "city": "Lome",
+      "latitude": 6.1319,
+      "longitude": 1.292,
+      "role": "transshipment",
+      "main_operators": "TIL (MSC), China Merchants (LCT)",
+      "max_draft_m": 18.6,
+      "design_capacity_teu": 2500000,
+      "status": "operational",
+      "notes": "Deepest container hub in West Africa; access channel dredged to 18.6m Sept 2025; ~80% of volume is transshipment"
+    },
+    {
+      "port_id": "TEMA",
+      "port_name": "Port of Tema",
+      "country": "Ghana",
+      "city": "Tema",
+      "latitude": 5.63,
+      "longitude": -0.01,
+      "role": "gateway",
+      "main_operators": "Meridian Port Services (APM Terminals / AGL / GPHA)",
+      "max_draft_m": 16.0,
+      "design_capacity_teu": 3500000,
+      "status": "operational",
+      "notes": "MPS Terminal 3; Phases 1&2 expansion commissioned Nov 2025; 1.4km quay, 4 deep berths, vessels up to 18000 TEU"
+    },
+    {
+      "port_id": "ABIDJAN",
+      "port_name": "Port of Abidjan",
+      "country": "Cote d'Ivoire",
+      "city": "Abidjan",
+      "latitude": 5.28,
+      "longitude": -4.01,
+      "role": "gateway",
+      "main_operators": "AGL, MSC (TC2)",
+      "max_draft_m": 16.0,
+      "design_capacity_teu": 2800000,
+      "status": "operational",
+      "notes": "Second container terminal TC2 opened Nov 2022 ($993m); handles vessels up to 14000 TEU; target 2M TEU by 2027"
+    },
+    {
+      "port_id": "DAKAR",
+      "port_name": "Port of Dakar",
+      "country": "Senegal",
+      "city": "Dakar",
+      "latitude": 14.67,
+      "longitude": -17.42,
+      "role": "gateway",
+      "main_operators": "DP World",
+      "max_draft_m": 13.0,
+      "design_capacity_teu": 1200000,
+      "status": "operational",
+      "notes": "DP World terminal; new Port of Ndayane ($1.13bn, 1.2M TEU phase 1) under development"
+    },
+    {
+      "port_id": "LAGOS",
+      "port_name": "Lagos Port Complex (Apapa + Tin Can)",
+      "country": "Nigeria",
+      "city": "Lagos",
+      "latitude": 6.44,
+      "longitude": 3.37,
+      "role": "gateway",
+      "main_operators": "APM Terminals, TICT, others",
+      "max_draft_m": 13.5,
+      "design_capacity_teu": 2000000,
+      "status": "operational",
+      "notes": "Historically West Africa's busiest; chronic congestion, high charges; port-level TEU not consistently published"
+    },
+    {
+      "port_id": "LEKKI",
+      "port_name": "Lekki Deep Sea Port",
+      "country": "Nigeria",
+      "city": "Lagos",
+      "latitude": 6.43,
+      "longitude": 4.01,
+      "role": "gateway",
+      "main_operators": "Lekki Freeport Terminal (CMA CGM)",
+      "max_draft_m": 16.5,
+      "design_capacity_teu": 1200000,
+      "status": "operational",
+      "notes": "Opened April 2023; deepest in Nigeria; container terminal 1.2M TEU, overall port expandable to ~6M TEU"
+    },
+    {
+      "port_id": "COTONOU",
+      "port_name": "Port of Cotonou",
+      "country": "Benin",
+      "city": "Cotonou",
+      "latitude": 6.35,
+      "longitude": 2.43,
+      "role": "gateway",
+      "main_operators": "Port of Antwerp International",
+      "max_draft_m": 15.0,
+      "design_capacity_teu": 1500000,
+      "status": "operational",
+      "notes": "Key transit gateway for Niger; single-window reforms cut dwell times sharply"
+    },
+    {
+      "port_id": "TANGERMED",
+      "port_name": "Tanger Med",
+      "country": "Morocco",
+      "city": "Tangier",
+      "latitude": 35.88,
+      "longitude": -5.5,
+      "role": "transshipment",
+      "main_operators": "APM Terminals, Eurogate, Marsa Maroc",
+      "max_draft_m": 18.0,
+      "design_capacity_teu": 9000000,
+      "status": "operational",
+      "notes": "Context port - Africa's busiest; 11.1M TEU in 2025; not West Africa"
+    },
+    {
+      "port_id": "DURBAN",
+      "port_name": "Port of Durban",
+      "country": "South Africa",
+      "city": "Durban",
+      "latitude": -29.87,
+      "longitude": 31.03,
+      "role": "gateway",
+      "main_operators": "Transnet",
+      "max_draft_m": 12.8,
+      "design_capacity_teu": 2900000,
+      "status": "operational",
+      "notes": "Context port - largest in Southern Africa but ranked last in CPPI 2024 for efficiency"
+    }
+  ],
+  "throughput": [
+    {
+      "port_id": "ABIDJAN",
+      "year": 2022,
+      "teu": 800000,
+      "confidence": "low",
+      "source_id": "ecofin",
+      "notes": "Approx; 2024 reported as 'almost double 2022'"
+    },
+    {
+      "port_id": "ABIDJAN",
+      "year": 2024,
+      "teu": 1600000,
+      "confidence": "medium",
+      "source_id": "ecofin",
+      "notes": "Ecofin Agency / Autonomous Port of Abidjan"
+    },
+    {
+      "port_id": "ABIDJAN",
+      "year": 2025,
+      "teu": 1700000,
+      "confidence": "medium",
+      "source_id": "modernghana",
+      "notes": "Industry data cited by Modern Ghana"
+    },
+    {
+      "port_id": "DAKAR",
+      "year": 2008,
+      "teu": 265000,
+      "confidence": "high",
+      "source_id": "dpworld",
+      "notes": "DP World baseline"
+    },
+    {
+      "port_id": "DAKAR",
+      "year": 2022,
+      "teu": 738000,
+      "confidence": "high",
+      "source_id": "dpworld",
+      "notes": "DP World Dakar terminal"
+    },
+    {
+      "port_id": "DAKAR",
+      "year": 2025,
+      "teu": 850000,
+      "confidence": "medium",
+      "source_id": "theloadstar",
+      "notes": "DP World Dakar terminal (The Loadstar)"
+    },
+    {
+      "port_id": "DURBAN",
+      "year": 2025,
+      "teu": 4473000,
+      "confidence": "medium",
+      "source_id": "lloyds",
+      "notes": "Context; South Africa national ~4.47M TEU"
+    },
+    {
+      "port_id": "LAGOS",
+      "year": 2023,
+      "teu": 1566162,
+      "confidence": "low",
+      "source_id": "npcc",
+      "notes": "Nigeria NATIONAL container total (all ports), not Lagos-only; port-level split not consistently published"
+    },
+    {
+      "port_id": "LEKKI",
+      "year": 2024,
+      "teu": 284297,
+      "confidence": "high",
+      "source_id": "businessday",
+      "notes": "Lekki Freeport Terminal official (first full year)"
+    },
+    {
+      "port_id": "LEKKI",
+      "year": 2025,
+      "teu": 503443,
+      "confidence": "high",
+      "source_id": "businessday",
+      "notes": "Lekki Freeport Terminal official (+77% YoY)"
+    },
+    {
+      "port_id": "LOME",
+      "year": 2022,
+      "teu": 1952879,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Lloyd's List Top 100"
+    },
+    {
+      "port_id": "LOME",
+      "year": 2023,
+      "teu": 1907439,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Lloyd's List Top 100 (-2.3% YoY)"
+    },
+    {
+      "port_id": "LOME",
+      "year": 2024,
+      "teu": 2060435,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Lloyd's List Top 100 (+8% YoY)"
+    },
+    {
+      "port_id": "LOME",
+      "year": 2025,
+      "teu": 2417684,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Lloyd's List Top 100 (+17.3% YoY)"
+    },
+    {
+      "port_id": "TANGERMED",
+      "year": 2024,
+      "teu": 10240000,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Context"
+    },
+    {
+      "port_id": "TANGERMED",
+      "year": 2025,
+      "teu": 11106164,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Context (+8.4% YoY), 16th globally"
+    },
+    {
+      "port_id": "TEMA",
+      "year": 2024,
+      "teu": 1701246,
+      "confidence": "high",
+      "source_id": "gpha",
+      "notes": "GPHA national container total (Tema 1,668,688 + Takoradi 32,558)"
+    },
+    {
+      "port_id": "TEMA",
+      "year": 2025,
+      "teu": 2290531,
+      "confidence": "high",
+      "source_id": "lloyds",
+      "notes": "Lloyd's List Top 100 debut (+34.6% YoY); MPS Terminal 3 alone passed 2M TEU"
+    }
+  ],
+  "cppi": [
+    {
+      "port_id": "DAKAR",
+      "year": 2023,
+      "cppi_score": -82,
+      "global_rank": null,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "World Bank / S&P Global CPPI"
+    },
+    {
+      "port_id": "DAKAR",
+      "year": 2024,
+      "cppi_score": 23,
+      "global_rank": 82,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Highest-ranked port in sub-Saharan Africa 2024; global rank reported 82-108 across secondary sources"
+    },
+    {
+      "port_id": "DURBAN",
+      "year": 2024,
+      "cppi_score": null,
+      "global_rank": 403,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Context - ranked last of 403 ports globally"
+    },
+    {
+      "port_id": "LAGOS",
+      "year": 2020,
+      "cppi_score": -61,
+      "global_rank": null,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Lagos Port (Apapa)"
+    },
+    {
+      "port_id": "LAGOS",
+      "year": 2025,
+      "cppi_score": -26,
+      "global_rank": null,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Improved +35 points 2020-2025; among world's 20 most improved (12th)"
+    },
+    {
+      "port_id": "TANGERMED",
+      "year": 2024,
+      "cppi_score": null,
+      "global_rank": 17,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Context - 17th globally (Lloyd's/CPPI blended)"
+    },
+    {
+      "port_id": "TINCAN",
+      "year": 2020,
+      "cppi_score": -68,
+      "global_rank": null,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Tin Can Island Port"
+    },
+    {
+      "port_id": "TINCAN",
+      "year": 2023,
+      "cppi_score": null,
+      "global_rank": 354,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Ranked 354th of 405 globally in CPPI 2023"
+    },
+    {
+      "port_id": "TINCAN",
+      "year": 2025,
+      "cppi_score": -26,
+      "global_rank": null,
+      "confidence": "high",
+      "source_id": "worldbank_cppi",
+      "notes": "Improved +42 points 2020-2025; among world's 20 most improved (10th)"
+    }
+  ],
+  "efficiency": [
+    {
+      "port_id": "LOME",
+      "metric": "vessel_turnaround",
+      "value_low": 3,
+      "value_high": 4,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "dailytrust",
+      "notes": "Regional benchmark cited by industry"
+    },
+    {
+      "port_id": "LOME",
+      "metric": "cargo_dwell",
+      "value_low": 3,
+      "value_high": 7,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "businessday",
+      "notes": "Fell from ~22 days to ~3 days with technology/LCT"
+    },
+    {
+      "port_id": "TEMA",
+      "metric": "vessel_turnaround",
+      "value_low": 3,
+      "value_high": 4,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "dailytrust",
+      "notes": "Best-performing terminal in West/Central Africa (APM/MPS)"
+    },
+    {
+      "port_id": "TEMA",
+      "metric": "cargo_dwell",
+      "value_low": 7,
+      "value_high": 15,
+      "unit": "days",
+      "confidence": "low",
+      "source_id": "businessday",
+      "notes": "Cut from 24 days to ~15; further improved with MPS Terminal 3"
+    },
+    {
+      "port_id": "DAKAR",
+      "metric": "vessel_wait",
+      "value_low": 0,
+      "value_high": 2,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "theloadstar",
+      "notes": "DP World cut vessel wait from 35 hours to near zero"
+    },
+    {
+      "port_id": "LAGOS",
+      "metric": "vessel_turnaround",
+      "value_low": 6,
+      "value_high": 6,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "jmr_study",
+      "notes": "Apapa mean vessel turnaround ~6.36 days (academic study)"
+    },
+    {
+      "port_id": "LAGOS",
+      "metric": "vessel_wait",
+      "value_low": 20,
+      "value_high": 30,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "businessday",
+      "notes": "Peak congestion: vessels waiting 20-30 days for berth at Apapa"
+    },
+    {
+      "port_id": "LAGOS",
+      "metric": "cargo_dwell",
+      "value_low": 20,
+      "value_high": 30,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "tresor",
+      "notes": "Containers immobilised up to ~30 days vs ~12 at Cotonou"
+    },
+    {
+      "port_id": "COTONOU",
+      "metric": "cargo_dwell",
+      "value_low": 7,
+      "value_high": 12,
+      "unit": "days",
+      "confidence": "medium",
+      "source_id": "tresor",
+      "notes": "~7 days post single-window reform; ~12 days per French Treasury"
+    }
+  ],
+  "charges": [
+    {
+      "port_id": "TEMA",
+      "charge_type": "vessel_berthing",
+      "value_low": 15000,
+      "value_high": 15000,
+      "unit": "usd_per_call",
+      "confidence": "low",
+      "source_id": "tribune",
+      "notes": "Industry (Shipping Association of Nigeria) estimate"
+    },
+    {
+      "port_id": "LOME",
+      "charge_type": "vessel_berthing",
+      "value_low": 26000,
+      "value_high": 26000,
+      "unit": "usd_per_call",
+      "confidence": "low",
+      "source_id": "san",
+      "notes": "Industry estimate"
+    },
+    {
+      "port_id": "COTONOU",
+      "charge_type": "vessel_berthing",
+      "value_low": 27000,
+      "value_high": 27000,
+      "unit": "usd_per_call",
+      "confidence": "low",
+      "source_id": "san",
+      "notes": "Industry estimate"
+    },
+    {
+      "port_id": "ABIDJAN",
+      "charge_type": "vessel_berthing",
+      "value_low": 60000,
+      "value_high": 60000,
+      "unit": "usd_per_call",
+      "confidence": "low",
+      "source_id": "san",
+      "notes": "Industry estimate"
+    },
+    {
+      "port_id": "LAGOS",
+      "charge_type": "vessel_berthing",
+      "value_low": 150000,
+      "value_high": 200000,
+      "unit": "usd_per_call",
+      "confidence": "low",
+      "source_id": "guardian",
+      "notes": "Rose from ~$150k to ~$200k after NPA 15% fee hike (industry estimate)"
+    },
+    {
+      "port_id": "LAGOS",
+      "charge_type": "clearance_per_teu",
+      "value_low": 2500,
+      "value_high": 5000,
+      "unit": "usd_per_teu",
+      "confidence": "low",
+      "source_id": "vanguard",
+      "notes": "Total clearance cost per TEU; ~179% above neighbours"
+    },
+    {
+      "port_id": "COTONOU",
+      "charge_type": "clearance_per_teu",
+      "value_low": 600,
+      "value_high": 1200,
+      "unit": "usd_per_teu",
+      "confidence": "low",
+      "source_id": "vanguard",
+      "notes": "Benin total clearance cost per TEU"
+    }
+  ],
+  "corridors": [
+    {
+      "landlocked_country": "Burkina Faso",
+      "port_id": "LOME",
+      "transit_share_pct": 80,
+      "year": 2022,
+      "confidence": "medium",
+      "source_id": "oecd",
+      "notes": "~80% of Lome transit volume destined for Burkina Faso"
+    },
+    {
+      "landlocked_country": "Burkina Faso",
+      "port_id": "ABIDJAN",
+      "transit_share_pct": 76,
+      "year": 2021,
+      "confidence": "medium",
+      "source_id": "oecd",
+      "notes": "Abidjan-Ouagadougou corridor"
+    },
+    {
+      "landlocked_country": "Mali",
+      "port_id": "DAKAR",
+      "transit_share_pct": 92,
+      "year": 2021,
+      "confidence": "medium",
+      "source_id": "oecd",
+      "notes": "Dakar-Bamako corridor; ~2-3M tonnes/yr"
+    },
+    {
+      "landlocked_country": "Niger",
+      "port_id": "COTONOU",
+      "transit_share_pct": 80,
+      "year": 2021,
+      "confidence": "medium",
+      "source_id": "oecd",
+      "notes": "Historically >80% of Cotonou transit destined for Niger (pre-crisis)"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "lloyds",
+      "publisher": "Lloyd's List",
+      "title": "One Hundred Ports (annual rankings)",
+      "url": "https://www.lloydslist.com/one-hundred-container-ports-2026",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "worldbank_cppi",
+      "publisher": "World Bank & S&P Global",
+      "title": "Container Port Performance Index 2020 to 2024",
+      "url": "https://www.worldbank.org/en/topic/transport/publication/cppi-2024",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "gpha",
+      "publisher": "Ghana Ports and Harbours Authority / Citinewsroom",
+      "title": "Ghana container traffic record",
+      "url": "https://www.citinewsroom.com/2025/09/ghanas-container-traffic-hits-record-high-driven-by-tema-port-gpha/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "mps",
+      "publisher": "Meridian Port Services",
+      "title": "MPS surpasses 2 million TEUs",
+      "url": "https://mps-gh.com/2025/11/18/mps-surpasses-2-million-teus-setting-a-new-benchmark-for-west-africas-port-industry/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "ecofin",
+      "publisher": "Ecofin Agency",
+      "title": "Port of Abidjan handles 1.6M TEU in 2024",
+      "url": "https://www.ecofinagency.com/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "modernghana",
+      "publisher": "Modern Ghana",
+      "title": "Tema Port sharpens its edge against Abidjan and Lome",
+      "url": "https://www.modernghana.com/news/1521093/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "dpworld",
+      "publisher": "DP World",
+      "title": "Record throughput at Dakar Container Terminal",
+      "url": "https://www.dpworld.com/en/news/dp-world-achieves-record-throughput-at-dakar",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "theloadstar",
+      "publisher": "The Loadstar",
+      "title": "West African port congestion exposes gaps",
+      "url": "https://theloadstar.com/west-african-port-congestion-exposes-gaps-beyond-terminal-gates/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "businessday",
+      "publisher": "BusinessDay Nigeria",
+      "title": "Lekki Freeport Terminal throughput",
+      "url": "https://businessday.ng/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "npcc",
+      "publisher": "Nigerian Ports Consultative Council",
+      "title": "2023 Ports Performance Report",
+      "url": "https://guardian.ng/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "guardian",
+      "publisher": "The Guardian Nigeria",
+      "title": "NPA 15% hike pushes berthing charges",
+      "url": "https://guardian.ng/news/npas-15-hike-pushes-berthing-charges-to-200000/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "vanguard",
+      "publisher": "Vanguard Nigeria",
+      "title": "Making Nigerian ports competitive",
+      "url": "https://www.vanguardngr.com/2026/06/making-nigerian-ports-competitive/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "tribune",
+      "publisher": "Tribune Online Nigeria",
+      "title": "Reduce tax to make Nigerian ports competitive",
+      "url": "https://tribuneonlineng.com/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "dailytrust",
+      "publisher": "Daily Trust",
+      "title": "Arbitrary charges at ports put importers on edge",
+      "url": "https://dailytrust.com/arbitrary-charges-at-ports-put-importers-on-edge/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "san",
+      "publisher": "Shipping Association of Nigeria",
+      "title": "Port charges comparison (industry)",
+      "url": "https://sweetcrudereports.com/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "tresor",
+      "publisher": "French Treasury (DG Tresor)",
+      "title": "Nigerian ports competitiveness note",
+      "url": "https://www.tresor.economie.gouv.fr/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "oecd",
+      "publisher": "OECD / Sahel and West Africa Club",
+      "title": "Trade flows to Alliance of Sahel States",
+      "url": "https://www.oecd.org/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "jmr_study",
+      "publisher": "Journal of Maritime Research",
+      "title": "Apapa port vessel turnaround analysis",
+      "url": "https://www.jmr.unican.es/",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "apmterminals",
+      "publisher": "APM Terminals",
+      "title": "Tema Port expansion",
+      "url": "https://www.apmterminals.com/tema",
+      "access_date": "2026-12-01 00:00:00"
+    },
+    {
+      "source_id": "riotimes",
+      "publisher": "Rio Times / Africa Intelligence",
+      "title": "Lome port deepening to 18.6m",
+      "url": "https://www.riotimesonline.com/togo-lome-port-economy-2026/",
+      "access_date": "2026-12-01 00:00:00"
+    }
+  ],
+  "competitiveness": [
+    {
+      "port_id": "LOME",
+      "port_name": "Port of Lome",
+      "country": "Togo",
+      "max_draft_m": 18.6,
+      "teu_latest": 2417684.0,
+      "teu_cagr": 0.07376209055591887,
+      "berth_cost": 26000.0,
+      "cargo_dwell": 5.0,
+      "cppi_score": null,
+      "scale": 100.0,
+      "growth": 0.39979651331064964,
+      "infrastructure": 100.0,
+      "cost": 93.125,
+      "efficiency": 100.0,
+      "competitiveness": 78.7,
+      "dims_covered": 5.0,
+      "dims_total": 5.0
+    },
+    {
+      "port_id": "TEMA",
+      "port_name": "Port of Tema",
+      "country": "Ghana",
+      "max_draft_m": 16.0,
+      "teu_latest": 2290531.0,
+      "teu_cagr": 0.3463843559367663,
+      "berth_cost": 15000.0,
+      "cargo_dwell": 11.0,
+      "cppi_score": null,
+      "scale": 96.55684363919625,
+      "growth": 39.35302999236123,
+      "infrastructure": 53.571428571428555,
+      "cost": 100.0,
+      "efficiency": 70.0,
+      "competitiveness": 73.2,
+      "dims_covered": 5.0,
+      "dims_total": 5.0
+    },
+    {
+      "port_id": "COTONOU",
+      "port_name": "Port of Cotonou",
+      "country": "Benin",
+      "max_draft_m": 15.0,
+      "teu_latest": null,
+      "teu_cagr": null,
+      "berth_cost": 27000.0,
+      "cargo_dwell": 9.5,
+      "cppi_score": null,
+      "scale": null,
+      "growth": null,
+      "infrastructure": 35.7142857142857,
+      "cost": 92.5,
+      "efficiency": 77.5,
+      "competitiveness": 67.8,
+      "dims_covered": 3.0,
+      "dims_total": 5.0
+    },
+    {
+      "port_id": "ABIDJAN",
+      "port_name": "Port of Abidjan",
+      "country": "Cote d'Ivoire",
+      "max_draft_m": 16.0,
+      "teu_latest": 1700000.0,
+      "teu_cagr": 0.28564079532911757,
+      "berth_cost": 60000.0,
+      "cargo_dwell": null,
+      "cppi_score": null,
+      "scale": 77.55509752739492,
+      "growth": 30.673775216918997,
+      "infrastructure": 53.571428571428555,
+      "cost": 71.875,
+      "efficiency": null,
+      "competitiveness": 59.5,
+      "dims_covered": 4.0,
+      "dims_total": 5.0
+    },
+    {
+      "port_id": "LEKKI",
+      "port_name": "Lekki Deep Sea Port",
+      "country": "Nigeria",
+      "max_draft_m": 16.5,
+      "teu_latest": 503443.0,
+      "teu_cagr": 0.7708347256566197,
+      "berth_cost": null,
+      "cargo_dwell": null,
+      "cppi_score": null,
+      "scale": 0.0,
+      "growth": 100.0,
+      "infrastructure": 62.499999999999986,
+      "cost": null,
+      "efficiency": null,
+      "competitiveness": 50.0,
+      "dims_covered": 3.0,
+      "dims_total": 5.0
+    },
+    {
+      "port_id": "DAKAR",
+      "port_name": "Port of Dakar",
+      "country": "Senegal",
+      "max_draft_m": 13.0,
+      "teu_latest": 850000.0,
+      "teu_cagr": 0.07096403192469558,
+      "berth_cost": null,
+      "cargo_dwell": null,
+      "cppi_score": 23.0,
+      "scale": 33.3801271042208,
+      "growth": 0.0,
+      "infrastructure": 0.0,
+      "cost": null,
+      "efficiency": 100.0,
+      "competitiveness": 29.2,
+      "dims_covered": 4.0,
+      "dims_total": 5.0
+    },
+    {
+      "port_id": "LAGOS",
+      "port_name": "Lagos Port Complex (Apapa + Tin Can)",
+      "country": "Nigeria",
+      "max_draft_m": 13.5,
+      "teu_latest": 1566162.0,
+      "teu_cagr": null,
+      "berth_cost": 175000.0,
+      "cargo_dwell": 25.0,
+      "cppi_score": -26.0,
+      "scale": 72.3291412252808,
+      "growth": null,
+      "infrastructure": 8.928571428571425,
+      "cost": 0.0,
+      "efficiency": 0.0,
+      "competitiveness": 24.8,
+      "dims_covered": 4.0,
+      "dims_total": 5.0
+    }
+  ],
+  "weights": {
+    "scale": 0.25,
+    "growth": 0.2,
+    "infrastructure": 0.2,
+    "cost": 0.2,
+    "efficiency": 0.15
+  }
+}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const PC = id => getComputedStyle(document.documentElement).getPropertyValue('--p-'+id).trim() || getComputedStyle(document.documentElement).getPropertyValue('--p-CTX').trim();
+const WA = ['LOME','TEMA','ABIDJAN','DAKAR','LAGOS','LEKKI','COTONOU'];
+const NAME = {}; DATA.ports.forEach(p=>NAME[p.port_id]=p.port_name.replace('Port of ','').replace(' (Apapa + Tin Can)',''));
+const fmt = n => n==null?'&ndash;':Intl.NumberFormat('en',{notation:Math.abs(n)>=1e6?'compact':'standard',maximumFractionDigits:2}).format(n);
+const tip = document.getElementById('tip');
+function showTip(html,x,y){tip.innerHTML=html; tip.style.opacity=1; tip.style.left=Math.min(x+14,innerWidth-250)+'px'; tip.style.top=(y+14)+'px';}
+function hideTip(){tip.style.opacity=0;}
+const SVGNS='http://www.w3.org/2000/svg';
+function el(t,a={}){const e=document.createElementNS(SVGNS,t); for(const k in a)e.setAttribute(k,a[k]); return e;}
+function svg(w,h){const s=el('svg',{viewBox:`0 0 ${w} ${h}`}); s.dataset.w=w; s.dataset.h=h; return s;}
+
+document.getElementById('meta').innerHTML =
+  `Snapshot generated ${DATA.generated}. ${WA.length} West African ports scored; Tanger Med and Durban shown as continental context.`;
+
+/* ---------- headline tiles ---------- */
+const tilesWrap=document.getElementById('tiles');
+[
+ {k:'Regional leader (2025)', v:'Tema', d:'2.29M TEU, overtaking Lomé on gateway volume'},
+ {k:'Fastest growing', v:'+77%', d:'Lekki Deep Sea Port, 2024→2025'},
+ {k:'Most efficient (CPPI)', v:'Dakar', d:'Top sub-Saharan port, World Bank CPPI 2024'},
+ {k:'Nigeria cost gap', v:'~179%', d:'Clearance cost above neighbouring ports'},
+].forEach(t=>{const d=document.createElement('div'); d.className='card tile';
+  d.innerHTML=`<div class="k">${t.k}</div><div class="v">${t.v}</div><div class="d">${t.d}</div>`; tilesWrap.appendChild(d);});
+
+/* ---------- competitiveness ranking ---------- */
+function renderRank(){
+  const rows=DATA.competitiveness.slice().sort((a,b)=>b.competitiveness-a.competitiveness);
+  const W=560,rowH=46,top=10,left=132,right=46,H=top+rows.length*rowH+8;
+  const s=svg(W,H); const plotW=W-left-right; const max=100;
+  [0,25,50,75,100].forEach(t=>{const x=left+plotW*t/max;
+    s.appendChild(el('line',{class:'gl',x1:x,y1:top,x2:x,y2:top+rows.length*rowH}));
+    const tx=el('text',{class:'ax',x:x,y:top+rows.length*rowH+16,'text-anchor':'middle'}); tx.textContent=t; s.appendChild(tx);});
+  rows.forEach((r,i)=>{const y=top+i*rowH+8, bh=20, w=plotW*r.competitiveness/max, col=PC(r.port_id);
+    const lbl=el('text',{class:'plabel',x:left-10,y:y+bh/2+4,'text-anchor':'end'}); lbl.textContent=NAME[r.port_id]; s.appendChild(lbl);
+    const bg=el('rect',{x:left,y:y,width:plotW,height:bh,rx:5,fill:'var(--surface-2)'}); s.appendChild(bg);
+    const bar=el('rect',{x:left,y:y,width:Math.max(w,3),height:bh,rx:5,fill:col,cursor:'pointer'});
+    bar.addEventListener('mousemove',e=>showTip(`<div class="t-h">${NAME[r.port_id]}</div><div class="t-r">Score ${r.competitiveness} / 100<br>Data on ${r.dims_covered} of ${r.dims_total} dimensions</div>`,e.clientX,e.clientY));
+    bar.addEventListener('mouseleave',hideTip); bar.addEventListener('click',()=>renderDetail(r.port_id));
+    s.appendChild(bar);
+    const vt=el('text',{class:'val',x:left+w+8,y:y+bh/2+4}); vt.textContent=r.competitiveness; s.appendChild(vt);
+    if(r.dims_covered<r.dims_total){const bd=el('text',{class:'ax',x:left+w+8,y:y+bh/2+18}); bd.textContent=`${r.dims_covered}/${r.dims_total} dims`; s.appendChild(bd);}
+  });
+  const c=document.getElementById('rankChart'); c.innerHTML=''; c.appendChild(s);
+}
+
+/* ---------- port detail ---------- */
+function renderDetail(pid){
+  const p=DATA.ports.find(x=>x.port_id===pid);
+  const comp=DATA.competitiveness.find(x=>x.port_id===pid);
+  const tp=DATA.throughput.filter(x=>x.port_id===pid).sort((a,b)=>a.year-b.year);
+  const latest=tp.length?tp[tp.length-1]:null;
+  const cppi=DATA.cppi.filter(x=>x.port_id===pid&&x.cppi_score!=null).sort((a,b)=>b.year-a.year)[0];
+  const dims=comp?['scale','growth','infrastructure','cost','efficiency'].map(k=>({k,v:comp[k]})):[];
+  let bars=dims.map(d=>{const v=d.v==null?0:d.v;
+    return `<div style="display:flex;align-items:center;gap:8px;margin:3px 0;font-size:12px">
+      <span style="width:84px;color:var(--text-2);text-transform:capitalize">${d.k}</span>
+      <span style="flex:1;height:7px;border-radius:4px;background:var(--surface-2);position:relative">
+        <span style="position:absolute;left:0;top:0;height:7px;border-radius:4px;width:${v}%;background:${PC(pid)}"></span></span>
+      <span style="width:34px;text-align:right;font-variant-numeric:tabular-nums">${d.v==null?'&ndash;':d.v.toFixed(0)}</span></div>`;}).join('');
+  document.getElementById('detail').innerHTML=`
+    <div class="role" style="color:${PC(pid)}">${p.role} &middot; ${p.country}</div>
+    <h3>${p.port_name}</h3>
+    <dl class="kv">
+      <dt>Latest throughput</dt><dd>${latest?fmt(latest.teu)+' TEU ('+latest.year+')':'&ndash;'}</dd>
+      <dt>Max draft</dt><dd>${p.max_draft_m} m</dd>
+      <dt>Design capacity</dt><dd>${fmt(p.design_capacity_teu)} TEU</dd>
+      <dt>CPPI score</dt><dd>${cppi?cppi.cppi_score+' ('+cppi.year+')':'not published'}</dd>
+      <dt>Competitiveness</dt><dd>${comp?comp.competitiveness+' / 100':'&ndash;'}</dd>
+    </dl>
+    <div style="margin-top:12px">${bars}</div>
+    <div class="notes"><b>Operators:</b> ${p.main_operators}<br>${p.notes}</div>`;
+}
+
+/* ---------- throughput trend ---------- */
+function renderTrend(){
+  const series=['LOME','TEMA','ABIDJAN','DAKAR','LEKKI'];
+  const pts={}; let maxT=0; const years=[2022,2023,2024,2025];
+  series.forEach(id=>{pts[id]=DATA.throughput.filter(x=>x.port_id===id&&x.year>=2022).sort((a,b)=>a.year-b.year);
+    pts[id].forEach(d=>maxT=Math.max(maxT,d.teu));});
+  const W=1040,H=340,left=58,right=20,top=16,bot=38; const plotW=W-left-right,plotH=H-top-bot;
+  maxT=Math.ceil(maxT/500000)*500000;
+  const x=y=>left+plotW*(y-2022)/3; const yv=v=>top+plotH*(1-v/maxT);
+  const s=svg(W,H);
+  for(let t=0;t<=maxT;t+=500000){const yy=yv(t);
+    s.appendChild(el('line',{class:'gl',x1:left,y1:yy,x2:W-right,y2:yy}));
+    const tx=el('text',{class:'ax',x:left-8,y:yy+4,'text-anchor':'end'}); tx.textContent=(t/1e6).toFixed(1)+'M'; s.appendChild(tx);}
+  years.forEach(yr=>{const tx=el('text',{class:'ax',x:x(yr),y:H-16,'text-anchor':'middle'}); tx.textContent=yr; s.appendChild(tx);});
+  const atitle=el('text',{class:'axtitle',x:left-44,y:top-2}); atitle.textContent='TEU'; s.appendChild(atitle);
+  series.forEach(id=>{const d=pts[id]; if(!d.length)return; const col=PC(id);
+    let path=''; d.forEach((pt,i)=>{path+=(i?'L':'M')+x(pt.year)+' '+yv(pt.teu)+' ';});
+    s.appendChild(el('path',{d:path,fill:'none',stroke:col,'stroke-width':2.2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+    d.forEach(pt=>{const c=el('circle',{cx:x(pt.year),cy:yv(pt.teu),r:4.5,fill:col,stroke:'var(--surface-1)','stroke-width':2,cursor:'pointer'});
+      c.addEventListener('mousemove',e=>showTip(`<div class="t-h">${NAME[id]} ${pt.year}</div><div class="t-r">${fmt(pt.teu)} TEU &middot; ${pt.confidence} confidence</div>`,e.clientX,e.clientY));
+      c.addEventListener('mouseleave',hideTip); s.appendChild(c);});
+    const last=d[d.length-1]; const lab=el('text',{class:'val',x:x(last.year)+8,y:yv(last.teu)+4,fill:col}); lab.textContent=NAME[id]; s.appendChild(lab);
+  });
+  const c=document.getElementById('trendChart'); c.innerHTML=''; c.appendChild(s);
+  document.getElementById('trendLegend').innerHTML=series.map(id=>`<span><b style="background:${PC(id)}"></b>${NAME[id]}</span>`).join('');
+}
+
+/* ---------- schematic map ---------- */
+function renderMap(){
+  const ps=DATA.ports.filter(p=>WA.includes(p.port_id));
+  const W=1040,H=360,pad=70;
+  const lons=ps.map(p=>p.longitude),lats=ps.map(p=>p.latitude);
+  const lon0=Math.min(...lons)-1,lon1=Math.max(...lons)+1,lat0=Math.min(...lats)-1,lat1=Math.max(...lats)+2;
+  const X=l=>pad+(W-2*pad)*(l-lon0)/(lon1-lon0); const Y=a=>H-pad-(H-2*pad)*(a-lat0)/(lat1-lat0);
+  const s=svg(W,H);
+  // graticule
+  for(let lo=Math.ceil(lon0);lo<=lon1;lo+=2){const xx=X(lo); s.appendChild(el('line',{class:'gl',x1:xx,y1:pad-10,x2:xx,y2:H-pad+10}));
+    const t=el('text',{class:'ax',x:xx,y:H-pad+26,'text-anchor':'middle'}); t.textContent=lo+'°'; s.appendChild(t);}
+  for(let la=Math.ceil(lat0);la<=lat1;la+=4){const yy=Y(la); s.appendChild(el('line',{class:'gl',x1:pad-10,y1:yy,x2:W-pad+10,y2:yy}));
+    const t=el('text',{class:'ax',x:pad-16,y:yy+4,'text-anchor':'end'}); t.textContent=la+'°'; s.appendChild(t);}
+  const maxT=Math.max(...ps.map(p=>{const tp=DATA.throughput.filter(x=>x.port_id===p.port_id);return tp.length?tp[tp.length-1].teu:0;}));
+  ps.forEach(p=>{const tp=DATA.throughput.filter(x=>x.port_id===p.port_id).sort((a,b)=>a.year-b.year);
+    const teu=tp.length?tp[tp.length-1].teu:0; const r=8+26*Math.sqrt(teu/maxT); const col=PC(p.port_id);
+    const g=el('g',{cursor:'pointer'});
+    g.appendChild(el('circle',{cx:X(p.longitude),cy:Y(p.latitude),r:r,fill:col,'fill-opacity':0.78,stroke:'var(--surface-1)','stroke-width':2}));
+    const t=el('text',{class:'plabel',x:X(p.longitude),y:Y(p.latitude)-r-5,'text-anchor':'middle'}); t.textContent=NAME[p.port_id]; g.appendChild(t);
+    g.addEventListener('mousemove',e=>showTip(`<div class="t-h">${p.port_name}</div><div class="t-r">${teu?fmt(teu)+' TEU':'n/a'} &middot; draft ${p.max_draft_m}m</div>`,e.clientX,e.clientY));
+    g.addEventListener('mouseleave',hideTip); g.addEventListener('click',()=>renderDetail(p.port_id));
+    s.appendChild(g);});
+  const c=document.getElementById('mapChart'); c.innerHTML=''; c.appendChild(s);
+}
+
+/* ---------- cost (berthing) ---------- */
+function renderCost(){
+  const rows=DATA.charges.filter(c=>c.charge_type==='vessel_berthing')
+    .map(c=>({id:c.port_id,lo:c.value_low,hi:c.value_high})).sort((a,b)=>b.hi-a.hi);
+  const W=500,rowH=40,top=10,left=86,right=56,H=top+rows.length*rowH+30;
+  const max=Math.max(...rows.map(r=>r.hi)); const plotW=W-left-right; const xv=v=>left+plotW*v/max;
+  const s=svg(W,H);
+  [0,50000,100000,150000,200000].forEach(t=>{if(t>max)return;const x=xv(t);
+    s.appendChild(el('line',{class:'gl',x1:x,y1:top,x2:x,y2:top+rows.length*rowH}));
+    const tx=el('text',{class:'ax',x:x,y:top+rows.length*rowH+16,'text-anchor':'middle'}); tx.textContent='$'+(t/1000)+'k'; s.appendChild(tx);});
+  rows.forEach((r,i)=>{const y=top+i*rowH+9,bh=18,col=PC(r.id);
+    const lbl=el('text',{class:'plabel',x:left-10,y:y+bh/2+4,'text-anchor':'end'}); lbl.textContent=NAME[r.id]; s.appendChild(lbl);
+    const w=xv(r.hi)-left, wl=xv(r.lo)-left;
+    const bar=el('rect',{x:left,y:y,width:Math.max(wl,3),height:bh,rx:5,fill:col,cursor:'pointer'}); s.appendChild(bar);
+    if(r.hi>r.lo){s.appendChild(el('rect',{x:left+wl,y:y,width:w-wl,height:bh,rx:5,fill:col,'fill-opacity':0.4}));}
+    const vt=el('text',{class:'val',x:xv(r.hi)+8,y:y+bh/2+4}); vt.textContent=r.hi>r.lo?('$'+(r.lo/1000)+'–'+(r.hi/1000)+'k'):('$'+(r.hi/1000)+'k'); s.appendChild(vt);
+    const g=el('rect',{x:left,y:y,width:Math.max(w,3),height:bh,rx:5,fill:'transparent',cursor:'pointer'});
+    g.addEventListener('mousemove',e=>showTip(`<div class="t-h">${NAME[r.id]}</div><div class="t-r">Berthing $${fmt(r.lo)}${r.hi>r.lo?'–$'+fmt(r.hi):''} / call<br>industry estimate</div>`,e.clientX,e.clientY));
+    g.addEventListener('mouseleave',hideTip); s.appendChild(g);});
+  const fl=el('text',{class:'ax',x:left,y:H-4}); fl.textContent='per vessel call'; s.appendChild(fl);
+  const c=document.getElementById('costChart'); c.innerHTML=''; c.appendChild(s);
+}
+
+/* ---------- dwell range ---------- */
+function renderDwell(){
+  const rows=DATA.efficiency.filter(e=>e.metric==='cargo_dwell')
+    .map(e=>({id:e.port_id,lo:e.value_low,hi:e.value_high})).sort((a,b)=>a.hi-b.hi);
+  const W=500,rowH=44,top=10,left=86,right=40,H=top+rows.length*rowH+30;
+  const max=Math.max(...rows.map(r=>r.hi)); const plotW=W-left-right; const xv=v=>left+plotW*v/max;
+  const s=svg(W,H);
+  [0,10,20,30].forEach(t=>{if(t>max)return;const x=xv(t);
+    s.appendChild(el('line',{class:'gl',x1:x,y1:top,x2:x,y2:top+rows.length*rowH}));
+    const tx=el('text',{class:'ax',x:x,y:top+rows.length*rowH+16,'text-anchor':'middle'}); tx.textContent=t+'d'; s.appendChild(tx);});
+  rows.forEach((r,i)=>{const y=top+i*rowH+rowH/2-4,col=PC(r.id);
+    const lbl=el('text',{class:'plabel',x:left-10,y:y+4,'text-anchor':'end'}); lbl.textContent=NAME[r.id]; s.appendChild(lbl);
+    s.appendChild(el('line',{x1:xv(r.lo),y1:y,x2:xv(r.hi),y2:y,stroke:col,'stroke-width':4,'stroke-linecap':'round'}));
+    [[r.lo],[r.hi]].forEach(([v])=>s.appendChild(el('circle',{cx:xv(v),cy:y,r:5.5,fill:col,stroke:'var(--surface-1)','stroke-width':2})));
+    const vt=el('text',{class:'val',x:xv(r.hi)+10,y:y+4}); vt.textContent=r.lo===r.hi?r.hi+'d':r.lo+'–'+r.hi+'d'; s.appendChild(vt);
+    const g=el('rect',{x:xv(r.lo)-6,y:y-10,width:xv(r.hi)-xv(r.lo)+12,height:20,fill:'transparent'});
+    g.addEventListener('mousemove',e=>showTip(`<div class="t-h">${NAME[r.id]}</div><div class="t-r">Cargo dwell ${r.lo}–${r.hi} days</div>`,e.clientX,e.clientY));
+    g.addEventListener('mouseleave',hideTip); s.appendChild(g);});
+  const c=document.getElementById('dwellChart'); c.innerHTML=''; c.appendChild(s);
+}
+
+/* ---------- corridors ---------- */
+function renderCorr(){
+  const wrap=document.getElementById('corr');
+  DATA.corridors.forEach(c=>{const d=document.createElement('div'); d.className='c';
+    d.innerHTML=`<div class="cc">${c.landlocked_country}</div><div class="cp">via ${NAME[c.port_id]} (${c.year})</div>
+      <div class="sh" style="color:${PC(c.port_id)}">${c.transit_share_pct}%</div><div class="cp">of that port's transit</div>`;
+    wrap.appendChild(d);});
+}
+
+/* ---------- sources ---------- */
+document.getElementById('sources').innerHTML = DATA.sources
+  .map(s=>`<div>&bull; ${s.publisher}, <a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></div>`).join('');
+
+function renderAll(){renderRank(); renderTrend(); renderMap(); renderCost(); renderDwell();}
+renderAll(); renderCorr(); renderDetail('TEMA');
+
+/* theme toggle */
+const tbtn=document.getElementById('theme');
+tbtn.addEventListener('click',()=>{const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',dark?'light':'dark'); tbtn.textContent=dark?'Dark mode':'Light mode';
+  renderAll(); const cur=document.querySelector('#detail h3'); });
+</script>
+</body>
+</html>

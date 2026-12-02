@@ -1,0 +1,5 @@
+landlocked_country,port_id,transit_share_pct,year,confidence,source_id,notes
+Burkina Faso,LOME,80,2022,medium,oecd,"~80% of Lome transit volume destined for Burkina Faso"
+Burkina Faso,ABIDJAN,76,2021,medium,oecd,"Abidjan-Ouagadougou corridor"
+Mali,DAKAR,92,2021,medium,oecd,"Dakar-Bamako corridor; ~2-3M tonnes/yr"
+Niger,COTONOU,80,2021,medium,oecd,"Historically >80% of Cotonou transit destined for Niger (pre-crisis)"

@@ -1,0 +1,10 @@
+port_id,port_name,country,city,latitude,longitude,role,main_operators,max_draft_m,design_capacity_teu,status,notes
+LOME,Port of Lome,Togo,Lome,6.1319,1.2920,transshipment,"TIL (MSC), China Merchants (LCT)",18.6,2500000,operational,"Deepest container hub in West Africa; access channel dredged to 18.6m Sept 2025; ~80% of volume is transshipment"
+TEMA,Port of Tema,Ghana,Tema,5.6300,-0.0100,gateway,"Meridian Port Services (APM Terminals / AGL / GPHA)",16.0,3500000,operational,"MPS Terminal 3; Phases 1&2 expansion commissioned Nov 2025; 1.4km quay, 4 deep berths, vessels up to 18000 TEU"
+ABIDJAN,Port of Abidjan,Cote d'Ivoire,Abidjan,5.2800,-4.0100,gateway,"AGL, MSC (TC2)",16.0,2800000,operational,"Second container terminal TC2 opened Nov 2022 ($993m); handles vessels up to 14000 TEU; target 2M TEU by 2027"
+DAKAR,Port of Dakar,Senegal,Dakar,14.6700,-17.4200,gateway,DP World,13.0,1200000,operational,"DP World terminal; new Port of Ndayane ($1.13bn, 1.2M TEU phase 1) under development"
+LAGOS,Lagos Port Complex (Apapa + Tin Can),Nigeria,Lagos,6.4400,3.3700,gateway,"APM Terminals, TICT, others",13.5,2000000,operational,"Historically West Africa's busiest; chronic congestion, high charges; port-level TEU not consistently published"
+LEKKI,Lekki Deep Sea Port,Nigeria,Lagos,6.4300,4.0100,gateway,"Lekki Freeport Terminal (CMA CGM)",16.5,1200000,operational,"Opened April 2023; deepest in Nigeria; container terminal 1.2M TEU, overall port expandable to ~6M TEU"
+COTONOU,Port of Cotonou,Benin,Cotonou,6.3500,2.4300,gateway,Port of Antwerp International,15.0,1500000,operational,"Key transit gateway for Niger; single-window reforms cut dwell times sharply"
+TANGERMED,Tanger Med,Morocco,Tangier,35.8800,-5.5000,transshipment,"APM Terminals, Eurogate, Marsa Maroc",18.0,9000000,operational,"Context port - Africa's busiest; 11.1M TEU in 2025; not West Africa"
+DURBAN,Port of Durban,South Africa,Durban,-29.8700,31.0300,gateway,Transnet,12.8,2900000,operational,"Context port - largest in Southern Africa but ranked last in CPPI 2024 for efficiency"

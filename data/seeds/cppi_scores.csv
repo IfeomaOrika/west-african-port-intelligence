@@ -1,0 +1,10 @@
+port_id,year,cppi_score,global_rank,confidence,source_id,notes
+DAKAR,2023,-82,,high,worldbank_cppi,"World Bank / S&P Global CPPI"
+DAKAR,2024,23,82,high,worldbank_cppi,"Highest-ranked port in sub-Saharan Africa 2024; global rank reported 82-108 across secondary sources"
+LAGOS,2020,-61,,high,worldbank_cppi,"Lagos Port (Apapa)"
+LAGOS,2025,-26,,high,worldbank_cppi,"Improved +35 points 2020-2025; among world's 20 most improved (12th)"
+TINCAN,2020,-68,,high,worldbank_cppi,"Tin Can Island Port"
+TINCAN,2025,-26,,high,worldbank_cppi,"Improved +42 points 2020-2025; among world's 20 most improved (10th)"
+TINCAN,2023,,354,high,worldbank_cppi,"Ranked 354th of 405 globally in CPPI 2023"
+DURBAN,2024,,403,high,worldbank_cppi,"Context - ranked last of 403 ports globally"
+TANGERMED,2024,,17,high,worldbank_cppi,"Context - 17th globally (Lloyd's/CPPI blended)"

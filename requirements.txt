@@ -1,0 +1,6 @@
+duckdb>=1.1
+pandas>=2.0
+requests>=2.31
+beautifulsoup4>=4.12
+# optional, for running the dbt layer:
+dbt-duckdb>=1.8

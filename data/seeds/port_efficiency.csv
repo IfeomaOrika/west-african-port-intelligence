@@ -1,0 +1,10 @@
+port_id,metric,value_low,value_high,unit,confidence,source_id,notes
+LOME,vessel_turnaround,3,4,days,medium,dailytrust,"Regional benchmark cited by industry"
+LOME,cargo_dwell,3,7,days,medium,businessday,"Fell from ~22 days to ~3 days with technology/LCT"
+TEMA,vessel_turnaround,3,4,days,medium,dailytrust,"Best-performing terminal in West/Central Africa (APM/MPS)"
+TEMA,cargo_dwell,7,15,days,low,businessday,"Cut from 24 days to ~15; further improved with MPS Terminal 3"
+DAKAR,vessel_wait,0,2,days,medium,theloadstar,"DP World cut vessel wait from 35 hours to near zero"
+LAGOS,vessel_turnaround,6,6,days,medium,jmr_study,"Apapa mean vessel turnaround ~6.36 days (academic study)"
+LAGOS,vessel_wait,20,30,days,medium,businessday,"Peak congestion: vessels waiting 20-30 days for berth at Apapa"
+LAGOS,cargo_dwell,20,30,days,medium,tresor,"Containers immobilised up to ~30 days vs ~12 at Cotonou"
+COTONOU,cargo_dwell,7,12,days,medium,tresor,"~7 days post single-window reform; ~12 days per French Treasury"

@@ -1,0 +1,18 @@
+name: port_intelligence
+version: "1.0.0"
+config-version: 2
+profile: port_intelligence
+
+model-paths: ["models"]
+seed-paths: ["../data/seeds"]
+
+models:
+  port_intelligence:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  port_intelligence:
+    +quote_columns: false
