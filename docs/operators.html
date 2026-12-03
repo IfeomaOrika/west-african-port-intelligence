@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>West African Maritime Operators</title>
+<style>
+  :root{
+    --surface-1:#ffffff; --surface-2:#f9f9f9; --text-1:#191919; --text-2:#666666;
+    --grid:#e7e7e7; --baseline:#c2c2c2; --ring:rgba(11,11,11,0.10);
+    --good:#006c10; --warn:#fbb315; --crit:#dc3c3d;
+    --p-LOME:#257de0; --p-TEMA:#f47230; --p-ABIDJAN:#00b894; --p-DAKAR:#f2a600;
+    --p-LAGOS:#ec4647; --p-LEKKI:#6a4ce2; --p-COTONOU:#008a17; --p-CTX:#9c9c9c;
+  }
+  :root[data-theme="dark"]{
+    --surface-1:#191919; --surface-2:#0b0b0b; --text-1:#efefef; --text-2:#9c9c9c;
+    --grid:#303030; --baseline:#474747; --ring:rgba(255,255,255,0.10);
+    --good:#53c556;
+    --p-LOME:#338ced; --p-TEMA:#e76624; --p-ABIDJAN:#00a888; --p-DAKAR:#d28e05;
+    --p-LAGOS:#eb6263; --p-LEKKI:#9887ef; --p-COTONOU:#0aac23; --p-CTX:#777;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--surface-2); color:var(--text-1);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased;}
+  a{color:inherit}
+  .wrap{max-width:1120px; margin:0 auto; padding:28px 20px 80px}
+  header.top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap}
+  h1{font-size:26px; margin:0 0 4px; letter-spacing:-0.02em}
+  .sub{color:var(--text-2); font-size:14px; max-width:720px}
+  .meta{color:var(--text-2); font-size:12px; margin-top:8px}
+  .navlink{margin-top:10px}
+  .navlink a{font-size:13.5px;color:var(--p-LOME);text-decoration:none;font-weight:600;border-bottom:1px solid var(--ring)}
+  .toggle{border:1px solid var(--ring); background:var(--surface-1); color:var(--text-1); border-radius:8px; padding:7px 12px; font-size:13px; cursor:pointer}
+  .legend-conf{display:flex; gap:14px; font-size:12px; color:var(--text-2); margin-top:10px; flex-wrap:wrap}
+  .dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle}
+  .card{background:var(--surface-1); border:1px solid var(--ring); border-radius:14px; padding:20px}
+  section{margin-top:28px}
+  h2{font-size:18px; margin:0 0 3px; letter-spacing:-0.01em}
+  .note{font-size:12.5px; color:var(--text-2); margin:0 0 14px}
+  .pill{display:inline-block; font-size:10.5px; padding:1px 7px; border-radius:999px; border:1px solid var(--ring); color:var(--text-2); margin-left:6px}
+
+  /* tiles */
+  .grid-tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:22px 0}
+  .tile{background:var(--surface-1); border:1px solid var(--ring); border-radius:14px; padding:16px 18px}
+  .tile .k{font-size:12px; color:var(--text-2); text-transform:uppercase; letter-spacing:0.04em}
+  .tile .v{font-size:30px; font-weight:650; letter-spacing:-0.02em; margin:6px 0 2px}
+  .tile .d{font-size:12.5px; color:var(--text-2)}
+
+  /* query console */
+  .console{margin-top:8px}
+  .ask{display:flex; align-items:center; gap:10px; background:var(--surface-1); border:1px solid var(--ring); border-radius:10px; padding:10px 13px}
+  .ask svg{flex:0 0 auto; opacity:.55}
+  .ask input{flex:1; background:transparent; border:0; outline:0; color:var(--text-1); font:inherit; font-size:15px}
+  .ask input::placeholder{color:var(--text-2)}
+  .qchips{display:flex; flex-wrap:wrap; gap:9px; margin-top:13px}
+  .qchip{cursor:pointer; background:var(--surface-1); border:1px solid var(--ring); color:var(--text-2); border-radius:999px; padding:8px 14px; font-size:13px; font-family:inherit; transition:.15s}
+  .qchip:hover{color:var(--text-1); border-color:var(--baseline)}
+  .qchip.on{background:var(--text-1); color:var(--surface-1); border-color:var(--text-1); font-weight:600}
+
+  .filters{display:flex; gap:18px; flex-wrap:wrap; align-items:center; margin-top:16px; padding-top:14px; border-top:1px solid var(--grid)}
+  .fgroup{display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+  .fgroup > span{font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--text-2)}
+  .seg{display:flex; gap:6px; flex-wrap:wrap}
+  .seg button{cursor:pointer; font-family:inherit; font-size:12.5px; padding:5px 11px; border-radius:999px; border:1px solid var(--ring); background:var(--surface-1); color:var(--text-2); transition:.15s}
+  .seg button:hover{color:var(--text-1)}
+  .seg button.on{color:var(--text-1); font-weight:600}
+  .seg button .pdot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle}
+  .reset{margin-left:auto; cursor:pointer; background:transparent; border:0; color:var(--text-2); font-size:12px; text-decoration:underline; text-underline-offset:3px}
+
+  .interp{margin:18px 0 4px; font-size:12.5px; color:var(--text-2); display:flex; gap:8px; flex-wrap:wrap; align-items:baseline}
+  .interp b{color:var(--text-1)}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; margin-top:10px}
+  .op{cursor:pointer; background:var(--surface-1); border:1px solid var(--ring); border-radius:14px; padding:0; overflow:hidden; transition:.15s; display:flex; flex-direction:column}
+  .op:hover{border-color:var(--baseline); transform:translateY(-2px)}
+  .op .strip{height:5px; display:flex}
+  .op .strip i{flex:1}
+  .op .body{padding:16px 17px; display:flex; flex-direction:column; gap:9px; flex:1}
+  .op .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+  .oname{font-weight:650; font-size:16px; letter-spacing:-.01em}
+  .oaka{font-size:11.5px; color:var(--text-2); margin-top:1px}
+  .tier{font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; padding:3px 7px; border-radius:999px; white-space:nowrap; border:1px solid var(--ring); color:var(--text-2)}
+  .tier.major{color:var(--text-1); border-color:var(--baseline)}
+  .otype{font-size:11px; color:var(--text-2); text-transform:uppercase; letter-spacing:.04em}
+  .osum{font-size:13px; color:var(--text-2); line-height:1.45}
+  .ports{display:flex; gap:5px; flex-wrap:wrap; margin-top:auto}
+  .pchip{font-size:10.5px; padding:2px 8px; border-radius:999px; color:#fff; font-weight:600; letter-spacing:.02em}
+
+  .empty{text-align:center; color:var(--text-2); padding:46px 20px; border:1px dashed var(--ring); border-radius:14px; margin-top:10px}
+
+  .coverage{margin-top:34px}
+  .bars{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px 22px; margin-top:4px}
+  .bar .bt{display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px}
+  .bar .bt .bv{color:var(--text-2); font-variant-numeric:tabular-nums}
+  .track{height:6px; border-radius:999px; background:var(--grid); overflow:hidden}
+  .fill{height:100%; border-radius:999px; background:var(--good)}
+
+  /* drawer */
+  .scrim{position:fixed; inset:0; background:rgba(0,0,0,.4); opacity:0; pointer-events:none; transition:.2s; z-index:40}
+  .scrim.on{opacity:1; pointer-events:auto}
+  .drawer{position:fixed; top:0; right:0; height:100%; width:min(620px,100%); background:var(--surface-2); border-left:1px solid var(--ring); transform:translateX(100%); transition:transform .26s cubic-bezier(.3,.8,.3,1); z-index:50; overflow-y:auto; box-shadow:-16px 0 50px rgba(0,0,0,.25)}
+  .drawer.on{transform:translateX(0)}
+  .dhead{position:sticky; top:0; background:var(--surface-2); border-bottom:1px solid var(--ring); padding:20px 24px; display:flex; justify-content:space-between; align-items:flex-start; gap:14px; z-index:2}
+  .dhead h3{margin:0; font-size:21px; letter-spacing:-.01em; line-height:1.1}
+  .dhead .role{font-size:12px; color:var(--text-2); text-transform:uppercase; letter-spacing:.04em; margin-top:5px}
+  .xbtn{flex:0 0 auto; cursor:pointer; width:34px; height:34px; border-radius:8px; border:1px solid var(--ring); background:var(--surface-1); color:var(--text-2); font-size:16px; line-height:1; display:grid; place-items:center}
+  .dbody{padding:10px 24px 60px}
+  .field{padding:14px 0; border-bottom:1px solid var(--grid)}
+  .field:last-child{border-bottom:0}
+  .flabel{display:flex; align-items:center; gap:9px; margin-bottom:7px}
+  .flabel .nm{font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--text-2)}
+  .conf{font-size:9.5px; letter-spacing:.05em; text-transform:uppercase; padding:2px 7px; border-radius:999px; border:1px solid var(--ring)}
+  .conf i{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle}
+  .fval{font-size:14px; line-height:1.5}
+  .fval.none{color:var(--text-2); font-style:italic}
+  .fsrc{font-size:11px; color:var(--text-2); margin-top:6px}
+  .chiplist{display:flex; flex-wrap:wrap; gap:6px}
+  .vchip{font-size:12.5px; padding:3px 9px; border-radius:7px; background:var(--surface-1); border:1px solid var(--ring)}
+  .evt{display:flex; gap:11px; font-size:13.5px; padding:4px 0}
+  .evt .yr{color:var(--text-1); font-weight:650; flex:0 0 42px; font-variant-numeric:tabular-nums}
+  footer{margin-top:40px; border-top:1px solid var(--ring); padding-top:18px; font-size:12.5px; color:var(--text-2); line-height:1.6}
+  @media(max-width:820px){.grid-tiles{grid-template-columns:repeat(2,1fr)} .reset{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>West African Maritime Operators</h1>
+      <div class="sub">Who actually runs West Africa's container gateways. A structured, sourced registry of the terminal operators, concessionaires and port authorities behind the seven ports tracked in the competitiveness index.</div>
+      <div class="meta" id="meta"></div>
+      <div class="navlink"><a href="index.html">&larr; Back to the port index</a></div>
+      <div class="legend-conf">
+        <span>Source confidence:</span>
+        <span><i class="dot" style="background:var(--good)"></i>High</span>
+        <span><i class="dot" style="background:var(--warn)"></i>Medium</span>
+        <span><i class="dot" style="background:var(--crit)"></i>Low / indicative</span>
+      </div>
+    </div>
+    <button class="toggle" id="theme">Dark mode</button>
+  </header>
+
+  <div class="grid-tiles" id="tiles"></div>
+
+  <section>
+    <h2>Operator registry <span class="pill" id="pcount"></span></h2>
+    <p class="note">Search or run a query. Filter by port to see who holds the concession there. Click any operator for the full record, with a confidence flag and source on every field.</p>
+    <div class="card console">
+      <label class="ask">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search" type="text" placeholder="Search an operator, group, person or port..." autocomplete="off">
+      </label>
+      <div class="qchips" id="qchips"></div>
+      <div class="filters" id="filters">
+        <div class="fgroup"><span>Port</span><div class="seg" id="segPort"></div></div>
+        <button class="reset" id="reset">clear</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="interp" id="interp"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">No operator matches this query. Try clearing a filter.</div>
+
+  <section class="coverage">
+    <h2>Field coverage</h2>
+    <p class="note">Share of operators with a High-confidence value in each field. Operator footprint and concession status come from port authorities and operators directly, so they stay well covered. Beneficial ownership and named executives are the fields that thin out, which is the real limit on a company-intelligence product at scale.</p>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <footer>
+    An analyst's working registry assembled from public reporting (port authorities, terminal operators, Lloyd's List, IFC, trade press). Not an official record. Every field is flagged High, Medium or Low confidence and carries its source. Gaps are shown as gaps, not filled by guesswork. Companion to the West African Port Intelligence index.
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+
+<script>
+const PORTS = {
+  LOME:{name:'Lomé',ctry:'Togo'}, TEMA:{name:'Tema',ctry:'Ghana'},
+  ABIDJAN:{name:'Abidjan',ctry:'Côte d’Ivoire'}, DAKAR:{name:'Dakar',ctry:'Senegal'},
+  LAGOS:{name:'Lagos',ctry:'Nigeria'}, LEKKI:{name:'Lekki',ctry:'Nigeria'},
+  COTONOU:{name:'Cotonou',ctry:'Benin'}, ONNE:{name:'Onne',ctry:'Nigeria'}
+};
+const pc = id => (id==='ONNE'?'var(--p-CTX)':'var(--p-'+id+')');
+
+const F=(v,c,s)=>({v,c,s}); const GAP=()=>({v:null,c:'low',s:'Not in seed data'});
+const OPS = [
+  {
+    id:'agl', name:'Africa Global Logistics', aka:'AGL · formerly Bolloré Africa Logistics',
+    type:'Operator group', tier:'major', ports:['TEMA','ABIDJAN','LOME','COTONOU','LAGOS'],
+    summary:'The dominant terminal and logistics operator in West Africa, running or co-running terminals at most regional ports. Part of MSC since 2022.',
+    parent:F('MSC Group (acquired Bolloré Africa Logistics, Dec 2022)','high','MSC Group / AGL'),
+    ownership:F('Wholly owned by the MSC Group.','high','MSC Group'),
+    executives:F([{n:'Tony Stenning',r:'Managing Director'}],'medium','Freight News, 2024'),
+    concession:F('Operates Togo Terminal (Lomé), Benin Terminal (Cotonou), Abidjan Terminal and CIT (Abidjan), Tincan (Lagos), plus a 35% stake in MPS (Tema).','high','AGL terminal network'),
+    competitors:['APM Terminals','DP World','CMA Terminals'],
+    moves:F([{yr:2022,e:'Acquired by MSC and rebranded from Bolloré Africa Logistics'}],'high','MSC Group'),
+    src:['MSC Group','AGL','Freight News']
+  },
+  {
+    id:'apmt', name:'APM Terminals', aka:'A.P. Moller–Maersk',
+    type:'Operator group', tier:'major', ports:['TEMA','ABIDJAN','LAGOS'],
+    summary:'Maersk’s terminal arm and the other half of the region’s duopoly, co-owning the best-performing terminals at Tema and Abidjan and running Apapa in Lagos.',
+    parent:F('A.P. Moller–Maersk (APM Terminals division)','high','APM Terminals'),
+    ownership:F('Subsidiary of A.P. Moller–Maersk.','high','APM Terminals'),
+    executives:GAP(),
+    concession:F('35% of MPS (Tema), 49% of Abidjan Terminal, co-owner of Côte d’Ivoire Terminal, operator of APM Terminals Apapa (Lagos) and WACT Onne.','high','APM Terminals'),
+    competitors:['Africa Global Logistics','DP World','CMA Terminals'],
+    moves:F([{yr:2025,e:'Exclusive barging lease with Barging Marine Solutions at Apapa to 2031'},{yr:2025,e:'Tema Phase 2 cranes and civil works launched'}],'high','AllAfrica / PortNews 2025'),
+    src:['APM Terminals','AllAfrica']
+  },
+  {
+    id:'mps', name:'Meridian Port Services', aka:'MPS · Tema Terminal 3',
+    type:'Terminal operator', tier:'major', ports:['TEMA'],
+    summary:'Operator of Tema Terminal 3, rated the best-performing container terminal in West Africa. The region’s model public-private terminal JV.',
+    parent:F('Joint venture: Ghana Ports and Harbours Authority 30%, APM Terminals 35%, Africa Global Logistics 35%.','high','APM Terminals / Financial Afrik'),
+    ownership:F('GPHA 30% / APM Terminals 35% / AGL 35%.','high','APM Terminals'),
+    executives:F([{n:'Mohamed Samara',r:'Managing Director'}],'medium','Financial Afrik'),
+    concession:F('Operates the Terminal 3 container facility; Phase 2 expansion commissioned Nov 2025, 1.4km quay, vessels up to 18,000 TEU.','high','GPHA / MPS, 2025'),
+    competitors:['Lomé Container Terminal','Côte d’Ivoire Terminal'],
+    moves:F([{yr:2025,e:'Surpassed 2 million TEU; Phase 2 berths commissioned'}],'high','MPS, Nov 2025'),
+    src:['APM Terminals','Financial Afrik','MPS']
+  },
+  {
+    id:'msc-til', name:'MSC / Terminal Investment Ltd', aka:'TIL',
+    type:'Operator group', tier:'major', ports:['LOME'],
+    summary:'The world’s largest container line and its terminal arm. Owns the Lomé hub terminal and, through AGL, sits behind much of the rest of the region.',
+    parent:F('MSC Mediterranean Shipping Company (TIL is MSC’s terminal division).','high','MSC / TIL'),
+    ownership:F('MSC majority owner of TIL, alongside GIP, GIC and Mubadala.','high','Mubadala / TIL'),
+    executives:F([{n:'Ammar Kanaan',r:'CEO, Terminal Investment Ltd'}],'medium','MarineLink'),
+    concession:F('Owns Lomé Container Terminal (with China Merchants); operates Terminal de San Pédro (Côte d’Ivoire); parent of AGL.','high','Freight News / TIL'),
+    competitors:['APM Terminals','CMA CGM'],
+    moves:F([{yr:2022,e:'Acquired Bolloré Africa Logistics, forming AGL'}],'high','MSC Group'),
+    src:['MSC Group','TIL','Freight News']
+  },
+  {
+    id:'lct', name:'Lomé Container Terminal', aka:'LCT',
+    type:'Terminal operator', tier:'significant', ports:['LOME'],
+    summary:'MSC’s West Africa transshipment hub at Lomé, the deepest container terminal in the region. Roughly 80% of its volume is transshipment.',
+    parent:F('Joint venture of Terminal Investment Ltd (MSC) and China Merchants.','high','Lloyd’s List / IFC'),
+    ownership:F('TIL (MSC) with China Merchants Holdings.','high','Lloyd’s List'),
+    executives:GAP(),
+    concession:F('35-year concession granted Dec 2008 with a 10-year option; access channel dredged to 18.6m in Sept 2025.','high','IFC / ports seed data'),
+    competitors:['Meridian Port Services','Côte d’Ivoire Terminal'],
+    moves:F([{yr:2025,e:'Channel deepened to 18.6m, the deepest in West Africa'}],'high','Rio Times / Africa Intelligence'),
+    src:['IFC','Lloyd’s List']
+  },
+  {
+    id:'dpworld', name:'DP World', aka:'',
+    type:'Operator group', tier:'major', ports:['DAKAR'],
+    summary:'Dubai-based global operator running the Dakar container terminal and building the new greenfield Port of Ndayane, Senegal’s big bet to the northwest.',
+    parent:F('DP World (Dubai).','high','DP World'),
+    ownership:F('DP World, majority held by the Government of Dubai.','high','Public record'),
+    executives:GAP(),
+    concession:F('Operates Dakar Container Terminal; developing the Port of Ndayane ($1.13bn, 1.2M TEU phase 1).','high','DP World / ports seed data'),
+    competitors:['Africa Global Logistics'],
+    moves:F([{yr:2025,e:'Record throughput at Dakar; Ndayane development advancing'}],'medium','DP World'),
+    src:['DP World']
+  },
+  {
+    id:'cit', name:'Côte d’Ivoire Terminal', aka:'CIT',
+    type:'Terminal operator', tier:'significant', ports:['ABIDJAN'],
+    summary:'The second container terminal at Abidjan, opened in 2022. A low-emissions build that helped double the port’s container traffic in three years.',
+    parent:F('Joint venture of AGL Group and APM Terminals.','high','APM Terminals / AGL'),
+    ownership:F('AGL and APM Terminals.','high','APM Terminals'),
+    executives:F([{n:'Koen De Backker',r:'Managing Director'}],'high','AGL, 2025'),
+    concession:F('Operates Abidjan’s second container terminal (opened Nov 2022, ~$993m). Assets return to Port Autonome d’Abidjan at concession end.','high','APM Terminals / AGL'),
+    competitors:['Abidjan Terminal','Meridian Port Services'],
+    moves:F([{yr:2025,e:'Added electric STS and RTG cranes; Abidjan traffic doubled to 1.6M TEU'}],'high','AGL, Jul 2025'),
+    src:['AGL','APM Terminals']
+  },
+  {
+    id:'lekki-freeport', name:'Lekki Freeport Terminal', aka:'LFT',
+    type:'Terminal operator', tier:'significant', ports:['LEKKI'],
+    summary:'The container terminal operator inside Lekki Deep Sea Port, bringing CMA CGM’s network to Nigeria’s only deep-draft port.',
+    parent:F('Joint venture of China Harbour Engineering Co. and CMA CGM (via CMA Terminals).','high','CMA CGM / Willkie'),
+    ownership:F('CHEC and CMA CGM / CMA Terminals.','high','CMA CGM'),
+    executives:GAP(),
+    concession:F('Container terminal operator at Lekki Deep Sea Port, 16.5m draft, 1.2M TEU capacity.','high','ports seed data / CMA CGM'),
+    competitors:['APM Terminals Apapa','Tin Can Island Container Terminal'],
+    moves:F([{yr:2023,e:'Began commercial container operations at Lekki'}],'high','Seatrade Maritime'),
+    src:['CMA CGM','Willkie']
+  },
+  {
+    id:'lplel', name:'Lekki Port LFTZ Enterprise', aka:'LPLEL',
+    type:'Concessionaire', tier:'major', ports:['LEKKI'],
+    summary:'The special-purpose company that holds the concession to Lekki Deep Sea Port, Nigeria’s first deep-sea port and a China-Nigeria-Singapore vehicle.',
+    parent:F('Promoted by China Harbour Engineering Co. and Tolaram.','high','S&P / BusinessDay'),
+    ownership:F('CHEC 52.5% and Tolaram 22.5% (jointly 75% via Lekki Port Investment Holding), Lagos State 20%, Nigerian Ports Authority 5%.','high','PortNews / S&P, 2023'),
+    executives:F([{n:'Wang Qiang',r:'Managing Director (rep.)'}],'medium','Press appearances, 2025'),
+    concession:F('45-year NPA concession (BOOT model) for Lekki Deep Sea Port.','high','ICRC PPP registry'),
+    competitors:['APM Terminals Apapa','Tin Can Island Container Terminal'],
+    moves:F([{yr:2025,e:'Port reaches ~50% of designed capacity'}],'high','AllAfrica, Dec 2025'),
+    src:['S&P Global','PortNews','ICRC']
+  },
+  {
+    id:'apmt-apapa', name:'APM Terminals Apapa', aka:'',
+    type:'Terminal operator', tier:'major', ports:['LAGOS'],
+    summary:'The busiest terminal node in Nigeria, at Apapa, run by Maersk’s APM Terminals under a concession now in federal renewal review.',
+    parent:F('A.P. Moller–Maersk (APM Terminals).','high','APM Terminals'),
+    ownership:F('Subsidiary of A.P. Moller–Maersk.','high','APM Terminals'),
+    executives:GAP(),
+    concession:F('NPA terminal concession at Apapa, under federal renewal review.','medium','Guardian NG / Baird Maritime'),
+    competitors:['Tin Can Island Container Terminal','Lekki Freeport Terminal','ENL Consortium'],
+    moves:F([{yr:2025,e:'Exclusive barging services lease with Barging Marine Solutions to 2031'}],'high','AllAfrica, Dec 2025'),
+    src:['APM Terminals','AllAfrica']
+  },
+  {
+    id:'tict', name:'Tin Can Island Container Terminal', aka:'TICT',
+    type:'Terminal operator', tier:'significant', ports:['LAGOS'],
+    summary:'Major container terminal at Tin Can Island, Lagos, run within AGL. Its 15-year concession lapsed in 2021 and remains under review.',
+    parent:F('Operated within Africa Global Logistics (MSC Group).','high','MSC Group / AGL'),
+    ownership:F('Part of AGL, with historic local and Hong Kong (CMHI) shareholders.','medium','USITC / AGL'),
+    executives:GAP(),
+    concession:F('15-year NPA concession, expired 2021, under federal renewal review.','high','Guardian NG / Baird Maritime'),
+    competitors:['APM Terminals Apapa','ENL Consortium'],
+    moves:F([{yr:2022,e:'Parent AGL joins MSC Group'}],'high','MSC Group'),
+    src:['AGL','Guardian NG']
+  },
+  {
+    id:'chec', name:'China Harbour Engineering Co.', aka:'CHEC · CCCC',
+    type:'Concessionaire', tier:'significant', ports:['LEKKI'],
+    summary:'Chinese state-linked contractor and majority owner of Lekki Deep Sea Port. Builder-operator model typical of China’s West African port plays.',
+    parent:F('Subsidiary of China Communications Construction Company (CCCC).','high','Public record'),
+    ownership:F('Majority (52.5%) owner of the Lekki port concession vehicle.','high','S&P / BusinessDay'),
+    executives:GAP(),
+    concession:F('52.5% of Lekki Port LFTZ Enterprise; built the port under a BOOT model.','high','Guardian NG'),
+    competitors:['Tolaram'],
+    moves:F([{yr:2021,e:'$221m equity infusion into the Lekki project'}],'medium','Nairametrics'),
+    src:['S&P Global','Nairametrics']
+  },
+  {
+    id:'tolaram', name:'Tolaram', aka:'',
+    type:'Concessionaire', tier:'significant', ports:['LEKKI'],
+    summary:'Singapore-based conglomerate and original promoter of Lekki Deep Sea Port, with wide Nigerian consumer-goods interests.',
+    parent:F('Tolaram Group (Singapore).','high','BusinessDay'),
+    ownership:F('22.5% of the Lekki port concession vehicle; co-promoter with CHEC.','high','BusinessDay / S&P'),
+    executives:GAP(),
+    concession:F('Co-holder of the 45-year Lekki concession via Lekki Port Investment Holding.','high','BusinessDay'),
+    competitors:['China Harbour Engineering Co.'],
+    moves:GAP(),
+    src:['BusinessDay','S&P Global']
+  },
+  {
+    id:'china-merchants', name:'China Merchants Port Holdings', aka:'CMHI',
+    type:'Concessionaire', tier:'significant', ports:['LOME'],
+    summary:'Chinese state-linked port investor, co-owner of the Lomé Container Terminal and a recurring minority partner across African ports.',
+    parent:F('China Merchants Group (state-owned).','high','Public record'),
+    ownership:F('Co-owner of Lomé Container Terminal with TIL (MSC).','high','Lloyd’s List'),
+    executives:GAP(),
+    concession:F('Minority partner in the LCT concession at Lomé.','medium','Lloyd’s List'),
+    competitors:['DP World'],
+    moves:F([{yr:2014,e:'Partnered with MSC/TIL to open Lomé Container Terminal'}],'high','Lloyd’s List'),
+    src:['Lloyd’s List']
+  },
+  {
+    id:'pai', name:'Port of Antwerp–Bruges International', aka:'PAI',
+    type:'Port management', tier:'significant', ports:['COTONOU'],
+    summary:'Belgian port group managing the Port of Cotonou under a state contract. Single-window reforms under its watch cut dwell times sharply.',
+    parent:F('Port of Antwerp–Bruges (Belgium).','high','ports seed data'),
+    ownership:F('Belgian public port group, under management contract with Benin.','medium','ports seed data'),
+    executives:GAP(),
+    concession:F('Management of the Port of Cotonou; container terminal (Benin Terminal) operated by AGL.','medium','USITC / ports seed data'),
+    competitors:['Africa Global Logistics'],
+    moves:F([{yr:2024,e:'Single-window reforms cut dwell times at Cotonou'}],'medium','ports seed data'),
+    src:['ports seed data','USITC']
+  },
+  {
+    id:'gpha', name:'Ghana Ports and Harbours Authority', aka:'GPHA',
+    type:'Port authority', tier:'major', ports:['TEMA'],
+    summary:'The state landlord of Ghana’s ports and a 30% owner of MPS. Landlord model with private terminal operators, as across the region.',
+    parent:F('Government of Ghana.','high','GPHA'),
+    ownership:F('State-owned authority; holds 30% of Meridian Port Services.','high','APM Terminals / GPHA'),
+    executives:GAP(),
+    concession:F('Landlord of Tema and Takoradi; concessions terminal operations to MPS and others.','high','GPHA'),
+    competitors:['Nigerian Ports Authority'],
+    moves:GAP(),
+    src:['GPHA','APM Terminals']
+  },
+  {
+    id:'npa', name:'Nigerian Ports Authority', aka:'NPA',
+    type:'Port authority', tier:'major', ports:['LAGOS','LEKKI'],
+    summary:'The federal landlord of Nigeria’s ports. Holds a 5% stake in Lekki and is the body deciding the stalled terminal concession renewals.',
+    parent:F('Federal Government of Nigeria.','high','NPA'),
+    ownership:F('Federal authority; 5% owner of Lekki Port LFTZ Enterprise.','high','PortNews / NPA'),
+    executives:GAP(),
+    concession:F('Landlord of the Lagos complex, Lekki, Onne and others; reviewing expired terminal concessions.','high','Guardian NG / NPA'),
+    competitors:['Ghana Ports and Harbours Authority'],
+    moves:F([{yr:2024,e:'Berthing charges raised 15%'}],'medium','Guardian NG'),
+    src:['NPA','Guardian NG']
+  },
+  {
+    id:'enl', name:'ENL Consortium', aka:'',
+    type:'Terminal operator', tier:'significant', ports:['LAGOS'],
+    summary:'A leading Nigerian-owned terminal operator at Apapa, and a prominent voice in the local operators’ association.',
+    parent:F('Nigerian-owned.','medium','Industry reporting'),
+    ownership:F('Privately held; chaired by Vicky Haastrup of STOAN.','medium','STOAN / industry press'),
+    executives:F([{n:'Vicky Haastrup',r:'Executive Chairman'}],'medium','Industry press'),
+    concession:F('NPA terminal concession at Apapa (terminals C and D).','high','NPA / LogCluster'),
+    competitors:['APM Terminals Apapa','SIFAX Group'],
+    moves:GAP(),
+    src:['LogCluster','STOAN']
+  },
+  {
+    id:'sifax', name:'SIFAX Group', aka:'Ports & Cargo Handling Services',
+    type:'Operator group', tier:'significant', ports:['LAGOS'],
+    summary:'Indigenous Nigerian conglomerate spanning maritime terminals, logistics and aviation ground handling. Operates Ports & Cargo at Tin Can.',
+    parent:F('Privately held; founded by Taiwo Afolabi.','medium','Company / industry press'),
+    ownership:F('Private; Group Executive Chairman Taiwo Afolabi.','medium','Industry press'),
+    executives:F([{n:'Taiwo Afolabi',r:'Group Executive Chairman'}],'medium','Industry press'),
+    concession:F('NPA terminal concession (Ports & Cargo Handling Services), Tin Can.','medium','Industry reporting'),
+    competitors:['ENL Consortium','INTELS Nigeria'],
+    moves:GAP(),
+    src:['Industry press']
+  },
+  {
+    id:'intels', name:'INTELS Nigeria', aka:'Integrated Logistics Services',
+    type:'Marine & O&G logistics', tier:'significant', ports:['ONNE'],
+    summary:'Oil-and-gas free-zone logistics operator dominant at Onne, one of the longest-standing major players in Nigerian maritime.',
+    parent:F('Linked to Orlean Invest (Gabriele Volpi).','medium','Industry reporting'),
+    ownership:F('Associated with Orlean Invest.','medium','BusinessDay'),
+    executives:GAP(),
+    concession:F('Onne Oil & Gas Free Zone logistics and port services.','medium','BusinessDay'),
+    competitors:['SIFAX Group'],
+    moves:GAP(),
+    src:['BusinessDay']
+  }
+];
+
+/* ---- state ---- */
+const FIELDS=[['parent','Parent / group'],['ownership','Ownership'],['executives','Executives'],['concession','Concession & status'],['competitors','Competitors'],['moves','Recent moves']];
+let state={q:'',port:null,smart:null};
+const SMART=[
+  {id:'reach',label:'Who operates across the most ports?',interp:['ranked by <b>number of ports</b>'],run:()=>true,sort:(a,b)=>b.ports.filter(p=>p!=='ONNE').length-a.ports.filter(p=>p!=='ONNE').length||rank(a)-rank(b)},
+  {id:'deep',label:'Who runs the deep-water hubs?',interp:['ports ∈ <b>Lomé, Tema, Abidjan, Lekki</b>'],run:c=>c.ports.some(p=>['LOME','TEMA','ABIDJAN','LEKKI'].includes(p)),sort:(a,b)=>rank(a)-rank(b)},
+  {id:'recent',label:'What has moved since 2024?',interp:['a recorded move in <b>2024–2025</b>'],run:c=>c.moves&&Array.isArray(c.moves.v)&&c.moves.v.some(m=>m.yr>=2024),sort:(a,b)=>latest(b)-latest(a)}
+];
+function rank(c){return c.tier==='major'?0:c.tier==='significant'?1:2}
+function latest(c){return (c.moves&&Array.isArray(c.moves.v))?Math.max(0,...c.moves.v.map(m=>m.yr||0)):0}
+
+const $=s=>document.querySelector(s);
+const esc=s=>(s==null?'':String(s)).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+function tiles(){
+  const reach=OPS.slice().sort((a,b)=>b.ports.filter(p=>p!=='ONNE').length-a.ports.filter(p=>p!=='ONNE').length)[0];
+  const hi=countHigh();
+  $('#tiles').innerHTML=`
+   <div class="tile"><div class="k">Operators</div><div class="v">${OPS.length}</div><div class="d">across ${Object.keys(PORTS).length-1} ports</div></div>
+   <div class="tile"><div class="k">Widest reach</div><div class="v" style="font-size:19px;margin-top:12px">${esc(reach.aka||reach.name).split(' ·')[0]}</div><div class="d">${reach.ports.filter(p=>p!=='ONNE').length} West African ports</div></div>
+   <div class="tile"><div class="k">Ownership type</div><div class="v">3</div><div class="d">global groups, state authorities, local firms</div></div>
+   <div class="tile"><div class="k">High-confidence fields</div><div class="v">${Math.round(hi/(OPS.length*FIELDS.length)*100)}%</div><div class="d">rest flagged medium / low</div></div>`;
+  $('#meta').textContent=`${OPS.length} operators · seven ports · companion to the port competitiveness index`;
+  $('#pcount').textContent=OPS.length+' operators';
+}
+function countHigh(){let k=0;OPS.forEach(c=>FIELDS.forEach(([f])=>{if(c[f]&&c[f].c==='high')k++}));return k}
+
+function controls(){
+  $('#qchips').innerHTML=SMART.map(s=>`<button class="qchip" data-smart="${s.id}">${esc(s.label)}</button>`).join('');
+  $('#segPort').innerHTML=Object.entries(PORTS).filter(([k])=>k!=='ONNE').map(([k,v])=>
+    `<button data-port="${k}"><span class="pdot" style="background:${pc(k)}"></span>${esc(v.name)}</button>`).join('');
+}
+
+function results(){
+  let rows=OPS.slice(); let sorter=(a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name);
+  if(state.smart){const s=SMART.find(x=>x.id===state.smart);rows=rows.filter(s.run);if(s.sort)sorter=s.sort;}
+  if(state.port)rows=rows.filter(c=>c.ports.includes(state.port));
+  if(state.q){const q=state.q.toLowerCase();rows=rows.filter(c=>[c.name,c.aka,c.summary,c.type,...c.ports.map(p=>PORTS[p]?PORTS[p].name+' '+PORTS[p].ctry:''),JSON.stringify(c.executives&&c.executives.v||'')].join(' ').toLowerCase().includes(q));}
+  return rows.sort(sorter);
+}
+function interp(rows){
+  const el=$('#interp');const parts=[];
+  if(state.smart)parts.push(...SMART.find(x=>x.id===state.smart).interp);
+  if(state.port)parts.push(`port = <b>${esc(PORTS[state.port].name)}</b>`);
+  if(state.q)parts.push(`match “<b>${esc(state.q)}</b>”`);
+  el.innerHTML=(parts.length?`Reading as: ${parts.join(' <span style="color:var(--text-2)">·</span> ')} `:`All operators `)+`<span style="color:var(--text-2)">· ${rows.length} result${rows.length===1?'':'s'}</span>`;
+}
+function grid(){
+  const rows=results();interp(rows);
+  const g=$('#grid');
+  if(!rows.length){g.innerHTML='';$('#empty').style.display='block';return;}
+  $('#empty').style.display='none';
+  g.innerHTML=rows.map(c=>{
+    const strip=c.ports.map(p=>`<i style="background:${pc(p)}"></i>`).join('');
+    const chips=c.ports.map(p=>`<span class="pchip" style="background:${pc(p)}">${esc(PORTS[p].name)}</span>`).join('');
+    return `<article class="op" data-id="${c.id}">
+      <div class="strip">${strip}</div>
+      <div class="body">
+        <div class="top"><div><div class="oname">${esc(c.name)}</div>${c.aka?`<div class="oaka">${esc(c.aka)}</div>`:''}</div><span class="tier ${c.tier}">${c.tier}</span></div>
+        <div class="otype">${esc(c.type)}</div>
+        <div class="osum">${esc(c.summary)}</div>
+        <div class="ports">${chips}</div>
+      </div></article>`;
+  }).join('');
+}
+
+/* coverage */
+function coverage(){
+  const n=OPS.length;
+  const rows=FIELDS.map(([k,l])=>({l,v:OPS.filter(c=>c[k]&&c[k].c==='high').length})).sort((a,b)=>b.v-a.v);
+  $('#bars').innerHTML=rows.map(r=>`<div class="bar"><div class="bt"><span>${esc(r.l)}</span><span class="bv">${r.v}/${n} high</span></div><div class="track"><div class="fill" style="width:${Math.max(Math.round(r.v/n*100),3)}%"></div></div></div>`).join('');
+}
+
+/* drawer */
+const confDot=c=>({high:'var(--good)',medium:'var(--warn)',low:'var(--crit)'}[c]||'var(--baseline)');
+const confLabel=c=>({high:'High',medium:'Medium',low:'Low'}[c]||c);
+function fieldHtml(c,key){
+  const d=c[key];
+  if(!d||d.v==null)return{html:`<div class="fval none">Not in seed data</div>`,c:'low',s:d?d.s:''};
+  let html;
+  if(key==='executives')html=`<div>${d.v.map(p=>`<div class="evt"><span>${esc(p.n)}</span><span style="color:var(--text-2);margin-left:auto">${esc(p.r)}</span></div>`).join('')}</div>`;
+  else if(key==='moves')html=`<div>${d.v.map(m=>`<div class="evt"><span class="yr">${esc(m.yr)}</span><span>${esc(m.e)}</span></div>`).join('')}</div>`;
+  else if(Array.isArray(d.v))html=`<div class="chiplist">${d.v.map(x=>`<span class="vchip">${esc(x)}</span>`).join('')}</div>`;
+  else html=`<div class="fval">${esc(d.v)}</div>`;
+  return{html,c:d.c,s:d.s};
+}
+function open(id){
+  const c=OPS.find(x=>x.id===id);if(!c)return;
+  const portChips=c.ports.map(p=>`<span class="pchip" style="background:${pc(p)}">${esc(PORTS[p].name)}, ${esc(PORTS[p].ctry)}</span>`).join('');
+  const body=FIELDS.map(([k,l])=>{const r=fieldHtml(c,k);
+    return `<div class="field"><div class="flabel"><span class="nm">${esc(l)}</span><span class="conf"><i style="background:${confDot(r.c)}"></i>${confLabel(r.c)}</span></div>${r.html}${r.s?`<div class="fsrc">source: ${esc(r.s)}</div>`:''}</div>`;}).join('');
+  $('#drawer').innerHTML=`
+    <div class="dhead"><div><h3>${esc(c.name)}</h3><div class="role">${esc(c.type)}${c.aka?' · '+esc(c.aka):''}</div></div><button class="xbtn" id="xbtn">✕</button></div>
+    <div class="dbody">
+      <div class="field"><div class="flabel"><span class="nm">Profile</span></div><div class="fval">${esc(c.summary)}</div></div>
+      <div class="field"><div class="flabel"><span class="nm">Ports operated</span><span class="conf"><i style="background:${confDot('high')}"></i>High</span></div><div class="chiplist">${portChips}</div></div>
+      ${body}
+      <div class="field"><div class="flabel"><span class="nm">Sources</span></div><div class="fval" style="color:var(--text-2);font-size:13px">${esc((c.src||[]).join(' · '))}</div></div>
+    </div>`;
+  $('#xbtn').onclick=close;
+  $('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');
+  if(location.hash!=='#op-'+id)history.replaceState(null,'','#op-'+id);
+}
+function close(){$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');$('#scrim').classList.remove('on');if(location.hash.startsWith('#op-'))history.replaceState(null,'',location.pathname);}
+
+/* events */
+function refresh(){
+  document.querySelectorAll('[data-smart]').forEach(b=>b.classList.toggle('on',b.dataset.smart===state.smart));
+  document.querySelectorAll('[data-port]').forEach(b=>{const on=b.dataset.port===state.port;b.classList.toggle('on',on);b.style.borderColor=on?pc(b.dataset.port):'';});
+  grid();
+}
+document.addEventListener('click',e=>{
+  const sm=e.target.closest('[data-smart]');if(sm){state.smart=state.smart===sm.dataset.smart?null:sm.dataset.smart;refresh();return;}
+  const po=e.target.closest('[data-port]');if(po){state.port=state.port===po.dataset.port?null:po.dataset.port;refresh();return;}
+  const op=e.target.closest('.op');if(op){open(op.dataset.id);return;}
+});
+$('#reset').onclick=()=>{state={q:'',port:null,smart:null};$('#search').value='';refresh();};
+$('#search').addEventListener('input',e=>{state.q=e.target.value.trim();refresh();});
+$('#scrim').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+
+/* theme */
+const root=document.documentElement;
+try{const t=localStorage.getItem('wam-theme');if(t)root.setAttribute('data-theme',t);}catch(e){}
+function syncTheme(){const d=root.getAttribute('data-theme')==='dark';$('#theme').textContent=d?'Light mode':'Dark mode';}
+$('#theme').onclick=()=>{const d=root.getAttribute('data-theme')==='dark';root.setAttribute('data-theme',d?'light':'dark');try{localStorage.setItem('wam-theme',d?'light':'dark');}catch(e){}syncTheme();};
+
+/* boot */
+tiles();controls();coverage();syncTheme();refresh();
+if(location.hash.startsWith('#op-'))open(location.hash.slice(4));
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#op-'))open(location.hash.slice(4));else close();});
+</script>
+</body>
+</html>
