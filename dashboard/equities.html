@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>African Maritime Equities & Debt</title>
+<style>
+  :root{
+    --surface-1:#ffffff; --surface-2:#f9f9f9; --text-1:#191919; --text-2:#666666;
+    --grid:#e7e7e7; --baseline:#c2c2c2; --ring:rgba(11,11,11,0.10);
+    --good:#006c10; --warn:#fbb315; --crit:#dc3c3d; --accent:#257de0;
+    --k-equity:#2f8a56; --k-sovereign:#2f7fb8; --k-soe:#7b61c9;
+  }
+  :root[data-theme="dark"]{
+    --surface-1:#191919; --surface-2:#0b0b0b; --text-1:#efefef; --text-2:#9c9c9c;
+    --grid:#303030; --baseline:#474747; --ring:rgba(255,255,255,0.10); --good:#53c556; --accent:#4a9bd4;
+    --k-equity:#53c556; --k-sovereign:#4a9bd4; --k-soe:#9887ef;
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--surface-2); color:var(--text-1); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px; margin:0 auto; padding:28px 20px 80px}
+  header.top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap}
+  h1{font-size:26px; margin:0 0 4px; letter-spacing:-0.02em}
+  .sub{color:var(--text-2); font-size:14px; max-width:720px}
+  .meta{color:var(--text-2); font-size:12px; margin-top:8px}
+  .navlink{margin-top:10px} .navlink a{font-size:13.5px;color:var(--accent);text-decoration:none;font-weight:600;border-bottom:1px solid var(--ring)}
+  .toggle{border:1px solid var(--ring); background:var(--surface-1); color:var(--text-1); border-radius:8px; padding:7px 12px; font-size:13px; cursor:pointer}
+  .legend-conf{display:flex; gap:14px; font-size:12px; color:var(--text-2); margin-top:10px; flex-wrap:wrap}
+  .dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle}
+  section{margin-top:28px} h2{font-size:18px; margin:0 0 3px; letter-spacing:-0.01em}
+  .note{font-size:12.5px; color:var(--text-2); margin:0 0 14px; max-width:80ch}
+  .pill{display:inline-block; font-size:10.5px; padding:1px 7px; border-radius:999px; border:1px solid var(--ring); color:var(--text-2); margin-left:6px}
+  .grid-tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:22px 0}
+  .tile{background:var(--surface-1); border:1px solid var(--ring); border-radius:14px; padding:16px 18px}
+  .tile .k{font-size:12px; color:var(--text-2); text-transform:uppercase; letter-spacing:0.04em}
+  .tile .v{font-size:30px; font-weight:650; letter-spacing:-0.02em; margin:6px 0 2px}
+  .tile .d{font-size:12.5px; color:var(--text-2)}
+  .insight{background:var(--surface-1); border:1px solid var(--ring); border-left:3px solid var(--accent); border-radius:10px; padding:16px 18px; font-size:13.5px; line-height:1.55; color:var(--text-1)}
+  .insight b{font-weight:650}
+  .ask{display:flex; align-items:center; gap:10px; background:var(--surface-1); border:1px solid var(--ring); border-radius:10px; padding:10px 13px; margin-top:16px}
+  .ask svg{flex:0 0 auto; opacity:.55}
+  .ask input{flex:1; background:transparent; border:0; outline:0; color:var(--text-1); font:inherit; font-size:15px}
+  .ask input::placeholder{color:var(--text-2)}
+  .seg{display:flex; gap:6px; flex-wrap:wrap; margin-top:13px}
+  .seg button{cursor:pointer; font-family:inherit; font-size:12.5px; padding:6px 12px; border-radius:999px; border:1px solid var(--ring); background:var(--surface-1); color:var(--text-2); transition:.15s}
+  .seg button:hover{color:var(--text-1)} .seg button.on{color:var(--text-1); font-weight:600}
+  .seg button .kdot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle}
+  .interp{margin:18px 0 4px; font-size:12.5px; color:var(--text-2)}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; margin-top:10px}
+  .inst{cursor:pointer; background:var(--surface-1); border:1px solid var(--ring); border-radius:14px; padding:0; overflow:hidden; transition:.15s; display:flex; flex-direction:column}
+  .inst:hover{border-color:var(--baseline); transform:translateY(-2px)}
+  .inst .strip{height:5px}
+  .inst .body{padding:16px 17px; display:flex; flex-direction:column; gap:9px; flex:1}
+  .inst .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+  .iname{font-weight:650; font-size:16px; letter-spacing:-.01em}
+  .iaka{font-size:11.5px; color:var(--text-2); margin-top:1px; font-variant-numeric:tabular-nums}
+  .ktag{font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border-radius:999px; color:#fff; font-weight:600; white-space:nowrap}
+  .tierb{font-size:9.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--text-2); border:1px solid var(--ring); border-radius:999px; padding:2px 7px}
+  .isum{font-size:12.5px; color:var(--text-2); line-height:1.45}
+  .keyfig{font-size:12.5px; color:var(--text-1); background:var(--surface-2); border:1px solid var(--ring); border-radius:7px; padding:7px 9px; margin-top:auto}
+  .empty{text-align:center; color:var(--text-2); padding:46px 20px; border:1px dashed var(--ring); border-radius:14px; margin-top:10px}
+  .limits{background:var(--surface-1); border:1px solid var(--ring); border-left:3px solid var(--warn); border-radius:10px; padding:16px 18px; font-size:13px; color:var(--text-2); line-height:1.55}
+  .limits b{color:var(--text-1)}
+  .scrim{position:fixed; inset:0; background:rgba(0,0,0,.4); opacity:0; pointer-events:none; transition:.2s; z-index:40}
+  .scrim.on{opacity:1; pointer-events:auto}
+  .drawer{position:fixed; top:0; right:0; height:100%; width:min(620px,100%); background:var(--surface-2); border-left:1px solid var(--ring); transform:translateX(100%); transition:transform .26s cubic-bezier(.3,.8,.3,1); z-index:50; overflow-y:auto; box-shadow:-16px 0 50px rgba(0,0,0,.25)}
+  .drawer.on{transform:translateX(0)}
+  .dhead{position:sticky; top:0; background:var(--surface-2); border-bottom:1px solid var(--ring); padding:20px 24px; display:flex; justify-content:space-between; align-items:flex-start; gap:14px; z-index:2}
+  .dhead h3{margin:0; font-size:21px; letter-spacing:-.01em; line-height:1.1}
+  .dhead .role{font-size:12px; color:var(--text-2); text-transform:uppercase; letter-spacing:.04em; margin-top:5px}
+  .xbtn{flex:0 0 auto; cursor:pointer; width:34px; height:34px; border-radius:8px; border:1px solid var(--ring); background:var(--surface-1); color:var(--text-2); font-size:16px; display:grid; place-items:center}
+  .dbody{padding:10px 24px 60px}
+  .field{padding:14px 0; border-bottom:1px solid var(--grid)} .field:last-child{border-bottom:0}
+  .flabel .nm{font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--text-2)}
+  .fval{font-size:14px; line-height:1.5; margin-top:6px}
+  footer{margin-top:40px; border-top:1px solid var(--ring); padding-top:18px; font-size:12.5px; color:var(--text-2); line-height:1.6}
+  @media(max-width:820px){.grid-tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>African Maritime Equities &amp; Debt</h1>
+      <div class="sub">How an investor actually gets exposure to West Africa's ports. The listed companies with maritime earnings, and the sovereign and state-owned debt tied to the port-building states.</div>
+      <div class="meta" id="meta"></div>
+      <div class="navlink"><a href="index.html">&larr; Port index</a> &nbsp; <a href="operators.html">Operators</a> &nbsp; <a href="capital.html">Capital</a> &nbsp; <a href="freight.html">Freight</a></div>
+      <div class="legend-conf">
+        <span>Source confidence:</span>
+        <span><i class="dot" style="background:var(--good)"></i>High</span>
+        <span><i class="dot" style="background:var(--warn)"></i>Medium</span>
+        <span><i class="dot" style="background:var(--crit)"></i>Low / indicative</span>
+      </div>
+    </div>
+    <button class="toggle" id="theme">Dark mode</button>
+  </header>
+
+  <div class="grid-tiles" id="tiles"></div>
+
+  <section>
+    <h2>The core finding</h2>
+    <div class="insight">
+      You cannot buy a West African port on a public exchange. The operators that run them are private (<b>MSC, CMA CGM, Tolaram</b>) or sit inside state bodies (<b>NPA, GPHA, the Port Authority of Dakar</b>). So listed exposure is indirect and comes three ways. A handful of <b>listed logistics and terminal groups</b> where ports are only part of the business, <b>state-owned debt</b> like Transnet that is directly port-backed, and the <b>sovereign eurobonds</b> of the states doing the port building. The scarcity is the signal. Capital into this sector is overwhelmingly private and bilateral, not public-market.
+    </div>
+  </section>
+
+  <section>
+    <h2>Instruments <span class="pill" id="icount"></span></h2>
+    <p class="note">Filter by instrument type or search. Click any item for the full exposure note and sources.</p>
+    <div class="seg" id="segKlass"></div>
+    <label class="ask"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="search" type="text" placeholder="Search a company, issuer or exchange..." autocomplete="off"></label>
+  </section>
+
+  <div class="interp" id="interp"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">No instrument matches this filter.</div>
+
+  <section>
+    <h2>Method and limits</h2>
+    <div class="limits">
+      <b>What this is and is not.</b> Equity figures come from company results and exchange filings. Bond figures are issue terms and reported yields, not live market prices, which move daily and sit partly behind paid feeds. Sovereign eurobonds fund entire national budgets, so the port link is indirect, not a ring-fenced project bond. Ghana is a standing reminder of the credit risk here, having defaulted on its eurobonds in 2022 before restructuring. Grindrod and Maersk are the only genuinely listed maritime exposure, and both are Southern African or global rather than West African pure plays. Treat this as a map of routes to exposure, not investment advice.
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <div style="font-size:12px;color:var(--text-2)">Grindrod H1 2026 results · Engineering News · Business Day · APM Terminals · S&amp;P Global · Semafor · Ninety One · Daba Finance · AllAfrica · Cytonn · Nairametrics · Afronomicslaw</div>
+  </section>
+
+  <footer>
+    An analyst's working monitor assembled from public reporting and exchange filings. Not investment advice and not an official record. Yields and prices move; figures are dated at issue or as reported. Companion to the West African Port Intelligence index, the operator registry, the capital tracker and the freight monitor.
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+
+<script>
+const KLASS={equity:'Listed equity',sovereign:'Sovereign debt',soe:'State-owned debt'};
+const kc=k=>'var(--k-'+k+')';
+const INST=[
+  {id:'grindrod',name:'Grindrod Ltd',aka:'JSE: GND',klass:'equity',tier:'pure play',
+    summary:'The closest listed pure maritime play in the region. Ports, terminals and logistics across southern Africa, after shedding its bank and shipping arms.',
+    keyfig:'H1 2026: Maputo throughput +29% to 8.4Mt; Port & Terminals EBITDA margin 39%.',
+    listing:'Johannesburg Stock Exchange (GND)',
+    exposure:'Direct. Ports and terminals are the main earnings driver.',
+    link:'24.7% of the Port of Maputo concession (runs to 2058), the Matola dry-bulk terminal (TCM), and multipurpose terminals at Durban and Richards Bay.',
+    geo:'Mozambique, South Africa, Namibia',
+    riskn:'A clean ports-and-logistics story now. Co-concessionaires at Maputo: DP World International 26.3%, Mozambique government 49%.',
+    src:'Grindrod H1 2026 results, Engineering News, Business Day'},
+  {id:'maersk',name:'A.P. Moller-Maersk',aka:'CPH: MAERSK.B',klass:'equity',tier:'global proxy',
+    summary:'Global container line and terminal operator. The main way to hold West African port exposure in a listed vehicle, heavily diluted across a worldwide network.',
+    keyfig:'APM Terminals runs 60+ terminals worldwide.',
+    listing:'Nasdaq Copenhagen (MAERSK.B)',
+    exposure:'Indirect. West Africa is a small slice of a global business.',
+    link:'Through APM Terminals: Apapa (Lagos), 35% of MPS (Tema), 49% of Abidjan Terminal, and WACT at Onne.',
+    geo:'Nigeria, Ghana, Cote d’Ivoire, global',
+    riskn:'Real regional exposure, but small relative to the group. You are buying global container shipping, not West African ports.',
+    src:'APM Terminals, company filings'},
+  {id:'seplat',name:'Seplat Energy',aka:'NGX / LSE: SEPL',klass:'equity',tier:'adjacent',
+    summary:'Nigerian oil and gas producer, dual-listed in Lagos and London. Maritime exposure runs through crude export terminals, not container ports.',
+    keyfig:'One of Nigeria’s largest independents after the $1.3bn ExxonMobil shallow-water deal (2024).',
+    listing:'Nigerian Exchange and London Stock Exchange (SEPL)',
+    exposure:'Adjacent. Energy logistics, not port operations.',
+    link:'Relies on marine crude terminals; shallow-water assets acquired from ExxonMobil.',
+    geo:'Nigeria',
+    riskn:'Included for completeness as energy-maritime adjacency, not a ports play.',
+    src:'NGX and LSE filings, S&P Global'},
+  {id:'transnet',name:'Transnet SOC',aka:'listed bonds, state-owned',klass:'soe',tier:'port-backed',
+    summary:'South Africa’s state ports, rail and pipelines operator. Not a listed equity, but a large bond issuer and the most directly port-linked credit in the region.',
+    keyfig:'~R138bn debt (Mar 2024). Ports profitable (R16.6bn pre-tax) while rail runs at a loss.',
+    listing:'Listed debt; state-owned (no equity listing)',
+    exposure:'Direct. Operates South Africa’s national ports.',
+    link:'National Ports Authority, Port Terminals (Durban Pier 2 handles ~46% of SA container volumes), plus rail and pipelines.',
+    geo:'South Africa',
+    riskn:'A turnaround and reform credit. Breached loan covenants two years running; the state added R51bn and R48.6bn in guarantees in 2025 to cover redemptions. Watched closely by institutional investors.',
+    src:'Semafor, The Citizen, Ninety One, gov.za'},
+  {id:'civ',name:'Côte d’Ivoire',aka:'sovereign eurobonds',klass:'sovereign',tier:'frequent issuer',
+    summary:'Sub-Saharan Africa’s most frequent eurobond issuer, and the state behind Abidjan, West Africa’s busiest port.',
+    keyfig:'Raised $1.3bn 15-yr in Feb 2026 at 5.39% (EUR), ~5x oversubscribed. $2.6bn in Q1 2025.',
+    listing:'International sovereign bonds (USD and EUR)',
+    exposure:'Indirect. Funds the whole budget, port spend included.',
+    link:'Abidjan and San Pédro ports; CIT and Abidjan Terminal run under state concessions.',
+    geo:'Côte d’Ivoire',
+    riskn:'Lowest financing cost in five years. Strong cocoa export revenues, debt-to-GDP under 60%. The regional benchmark credit.',
+    src:'Daba Finance, AllAfrica, Cytonn'},
+  {id:'senegal',name:'Senegal',aka:'sovereign bonds',klass:'sovereign',tier:'improving',
+    summary:'The state behind Dakar and the new DP World-built Port of Ndayane.',
+    keyfig:'Raised $537m at 6.40% in Mar 2026. 10-yr around 6.95%, cheaper than Nigeria.',
+    listing:'International and regional (CFA) bonds',
+    exposure:'Indirect.',
+    link:'Dakar port and Ndayane, though Ndayane itself is DP World-financed rather than sovereign-funded.',
+    geo:'Senegal',
+    riskn:'Recently downgraded; has leaned on the regional WAMU market for cheaper funding.',
+    src:'Nairametrics, Afronomicslaw'},
+  {id:'nigeria',name:'Nigeria',aka:'sovereign eurobonds',klass:'sovereign',tier:'high yield',
+    summary:'The region’s biggest economy and a heavy eurobond borrower. The state behind Lagos, Lekki and Onne.',
+    keyfig:'Raised $2.25bn in Nov 2025. 10-yr priced ~8.63%, 20-yr ~9.13%; 2033s near 9.1%.',
+    listing:'International sovereign eurobonds',
+    exposure:'Indirect.',
+    link:'Lagos complex, Lekki (NPA is a 5% owner) and Onne.',
+    geo:'Nigeria',
+    riskn:'Pays roughly 200 basis points more than Senegal. Yields reflect fiscal vulnerability and heavy upcoming repayments.',
+    src:'Afronomicslaw, Cytonn, Nairametrics'},
+  {id:'benin',name:'Benin',aka:'sovereign eurobonds',klass:'sovereign',tier:'small issuer',
+    summary:'The gateway state for Niger transit trade, behind the Port of Cotonou.',
+    keyfig:'Raised $750m in Q1 2025.',
+    listing:'International sovereign bonds',
+    exposure:'Indirect.',
+    link:'Port of Cotonou, managed by Port of Antwerp-Bruges International.',
+    geo:'Benin',
+    riskn:'Smaller and less frequent issuer than its neighbours.',
+    src:'Cytonn'}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>(s==null?'':String(s)).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+let state={q:'',klass:null};
+
+$('#tiles').innerHTML=`
+  <div class="tile"><div class="k">Listed equities</div><div class="v">${INST.filter(i=>i.klass==='equity').length}</div><div class="d">with maritime earnings</div></div>
+  <div class="tile"><div class="k">Debt credits</div><div class="v">${INST.filter(i=>i.klass!=='equity').length}</div><div class="d">sovereign + state-owned</div></div>
+  <div class="tile"><div class="k">Pure WA listed play</div><div class="v">0</div><div class="d">the sector is private or state-owned</div></div>
+  <div class="tile"><div class="k">Benchmark yield</div><div class="v">5.39%</div><div class="d">Côte d’Ivoire 15-yr, Feb 2026</div></div>`;
+$('#meta').textContent=`${INST.length} instruments · equities and port-linked debt · companion to the port index`;
+$('#icount').textContent=INST.length+' instruments';
+
+const KS=['equity','sovereign','soe'];
+$('#segKlass').innerHTML=KS.map(k=>`<button data-klass="${k}"><span class="kdot" style="background:${kc(k)}"></span>${esc(KLASS[k])}</button>`).join('');
+
+function results(){
+  let rows=INST.slice();
+  if(state.klass)rows=rows.filter(i=>i.klass===state.klass);
+  if(state.q){const q=state.q.toLowerCase();rows=rows.filter(i=>[i.name,i.aka,i.summary,i.listing,i.geo,KLASS[i.klass]].join(' ').toLowerCase().includes(q));}
+  const ord={equity:0,soe:1,sovereign:2};
+  return rows.sort((a,b)=>ord[a.klass]-ord[b.klass]);
+}
+function grid(){
+  const rows=results();
+  $('#interp').textContent=(state.klass?KLASS[state.klass]:'All instruments')+(state.q?` matching “${state.q}”`:'')+` · ${rows.length}`;
+  const g=$('#grid');
+  if(!rows.length){g.innerHTML='';$('#empty').style.display='block';return;}
+  $('#empty').style.display='none';
+  g.innerHTML=rows.map(i=>`<article class="inst" data-id="${i.id}">
+    <div class="strip" style="background:${kc(i.klass)}"></div>
+    <div class="body">
+      <div class="top"><div><div class="iname">${esc(i.name)}</div><div class="iaka">${esc(i.aka)}</div></div><span class="ktag" style="background:${kc(i.klass)}">${esc(KLASS[i.klass])}</span></div>
+      <div><span class="tierb">${esc(i.tier)}</span></div>
+      <div class="isum">${esc(i.summary)}</div>
+      <div class="keyfig">${esc(i.keyfig)}</div>
+    </div></article>`).join('');
+}
+function open(id){
+  const i=INST.find(x=>x.id===id);if(!i)return;
+  const F=(l,v)=>`<div class="field"><div class="flabel"><span class="nm">${esc(l)}</span></div><div class="fval">${esc(v)}</div></div>`;
+  $('#drawer').innerHTML=`
+    <div class="dhead"><div><h3>${esc(i.name)}</h3><div class="role">${esc(i.aka)} · ${esc(KLASS[i.klass])}</div></div><button class="xbtn" id="xbtn">✕</button></div>
+    <div class="dbody">
+      ${F('Summary',i.summary)}
+      ${F('Listing / instrument',i.listing)}
+      ${F('Exposure',i.exposure)}
+      ${F('Maritime link',i.link)}
+      ${F('Key figure',i.keyfig)}
+      ${F('Geography',i.geo)}
+      ${F('Risk / note',i.riskn)}
+      ${F('Sources',i.src)}
+    </div>`;
+  $('#xbtn').onclick=close;
+  $('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');
+  if(location.hash!=='#i-'+id)history.replaceState(null,'','#i-'+id);
+}
+function close(){$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');$('#scrim').classList.remove('on');if(location.hash.startsWith('#i-'))history.replaceState(null,'',location.pathname);}
+function refresh(){document.querySelectorAll('[data-klass]').forEach(b=>{const on=b.dataset.klass===state.klass;b.classList.toggle('on',on);b.style.borderColor=on?kc(b.dataset.klass):'';});grid();}
+document.addEventListener('click',e=>{
+  const k=e.target.closest('[data-klass]');if(k){state.klass=state.klass===k.dataset.klass?null:k.dataset.klass;refresh();return;}
+  const c=e.target.closest('.inst');if(c){open(c.dataset.id);return;}
+});
+$('#search').addEventListener('input',e=>{state.q=e.target.value.trim();grid();});
+$('#scrim').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+
+const root=document.documentElement;
+try{const t=localStorage.getItem('wam-theme');if(t)root.setAttribute('data-theme',t);}catch(e){}
+function syncTheme(){$('#theme').textContent=root.getAttribute('data-theme')==='dark'?'Light mode':'Dark mode';}
+$('#theme').onclick=()=>{const d=root.getAttribute('data-theme')==='dark';root.setAttribute('data-theme',d?'light':'dark');try{localStorage.setItem('wam-theme',d?'light':'dark');}catch(e){}syncTheme();};
+syncTheme();refresh();
+if(location.hash.startsWith('#i-'))open(location.hash.slice(3));
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#i-'))open(location.hash.slice(3));else close();});
+</script>
+</body>
+</html>
