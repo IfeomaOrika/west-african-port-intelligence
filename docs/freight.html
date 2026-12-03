@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>West African Freight Cost & Trade Flow</title>
+<style>
+  :root{
+    --surface-1:#ffffff; --surface-2:#f9f9f9; --text-1:#191919; --text-2:#666666;
+    --grid:#e7e7e7; --baseline:#c2c2c2; --ring:rgba(11,11,11,0.10);
+    --good:#006c10; --warn:#fbb315; --crit:#dc3c3d; --accent:#257de0;
+    --p-LOME:#257de0; --p-TEMA:#f47230; --p-ABIDJAN:#00b894; --p-DAKAR:#f2a600;
+    --p-LAGOS:#ec4647; --p-LEKKI:#6a4ce2; --p-COTONOU:#008a17; --p-CTX:#9c9c9c;
+  }
+  :root[data-theme="dark"]{
+    --surface-1:#191919; --surface-2:#0b0b0b; --text-1:#efefef; --text-2:#9c9c9c;
+    --grid:#303030; --baseline:#474747; --ring:rgba(255,255,255,0.10); --good:#53c556; --accent:#4a9bd4;
+    --p-LOME:#338ced; --p-TEMA:#e76624; --p-ABIDJAN:#00a888; --p-DAKAR:#d28e05;
+    --p-LAGOS:#eb6263; --p-LEKKI:#9887ef; --p-COTONOU:#0aac23; --p-CTX:#777;
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--surface-2); color:var(--text-1); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px; margin:0 auto; padding:28px 20px 80px}
+  header.top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap}
+  h1{font-size:26px; margin:0 0 4px; letter-spacing:-0.02em}
+  .sub{color:var(--text-2); font-size:14px; max-width:720px}
+  .meta{color:var(--text-2); font-size:12px; margin-top:8px}
+  .navlink{margin-top:10px} .navlink a{font-size:13.5px;color:var(--accent);text-decoration:none;font-weight:600;border-bottom:1px solid var(--ring)}
+  .toggle{border:1px solid var(--ring); background:var(--surface-1); color:var(--text-1); border-radius:8px; padding:7px 12px; font-size:13px; cursor:pointer}
+  .legend-conf{display:flex; gap:14px; font-size:12px; color:var(--text-2); margin-top:10px; flex-wrap:wrap}
+  .dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle}
+  section{margin-top:30px} h2{font-size:18px; margin:0 0 3px; letter-spacing:-0.01em}
+  .note{font-size:12.5px; color:var(--text-2); margin:0 0 14px; max-width:78ch}
+  .pill{display:inline-block; font-size:10.5px; padding:1px 7px; border-radius:999px; border:1px solid var(--ring); color:var(--text-2); margin-left:6px}
+  .card{background:var(--surface-1); border:1px solid var(--ring); border-radius:14px; padding:20px}
+  .grid-tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:22px 0}
+  .tile{background:var(--surface-1); border:1px solid var(--ring); border-radius:14px; padding:16px 18px}
+  .tile .k{font-size:12px; color:var(--text-2); text-transform:uppercase; letter-spacing:0.04em}
+  .tile .v{font-size:30px; font-weight:650; letter-spacing:-0.02em; margin:6px 0 2px}
+  .tile .d{font-size:12.5px; color:var(--text-2)}
+  svg{display:block; width:100%; height:auto; overflow:visible}
+  .ax{fill:var(--text-2); font-size:11px} .gl{stroke:var(--grid); stroke-width:1}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  /* premium bars */
+  .prem{display:flex; flex-direction:column; gap:14px; margin-top:6px}
+  .prem .row{display:flex; align-items:center; gap:12px}
+  .prem .lab{width:90px; font-size:13px; color:var(--text-2)}
+  .prem .track{flex:1; background:var(--grid); border-radius:7px; height:26px; overflow:hidden; position:relative}
+  .prem .fill{height:100%; border-radius:7px; display:flex; align-items:center; justify-content:flex-end; padding-right:9px; color:#fff; font-size:12.5px; font-weight:650}
+  /* lpi */
+  .lpi{display:flex; flex-direction:column; gap:11px; margin-top:4px}
+  .lpi .row{display:flex; align-items:center; gap:12px}
+  .lpi .cn{width:118px; font-size:13px; display:flex; align-items:center; gap:7px}
+  .lpi .pdot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+  .lpi .track{flex:1; background:var(--grid); border-radius:6px; height:20px; overflow:hidden}
+  .lpi .fill{height:100%; border-radius:6px}
+  .lpi .sc{width:118px; font-size:12px; color:var(--text-2); text-align:right; font-variant-numeric:tabular-nums}
+  .lpi .sc.na{font-style:italic}
+  .limits{background:var(--surface-1); border:1px solid var(--ring); border-left:3px solid var(--warn); border-radius:10px; padding:16px 18px; font-size:13px; color:var(--text-2); line-height:1.55}
+  .limits b{color:var(--text-1)}
+  .src{font-size:12px; color:var(--text-2); columns:2; column-gap:26px; margin-top:4px}
+  .src a{text-decoration:none; border-bottom:1px solid var(--ring)}
+  footer{margin-top:40px; border-top:1px solid var(--ring); padding-top:18px; font-size:12.5px; color:var(--text-2); line-height:1.6}
+  @media(max-width:820px){.grid-tiles{grid-template-columns:repeat(2,1fr)} .two{grid-template-columns:1fr} .src{columns:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>West African Freight Cost &amp; Trade Flow</h1>
+      <div class="sub">What it costs to move a box into West Africa, set against the global benchmark, and the logistics performance that drives it. The trade-economics layer behind the port competitiveness index.</div>
+      <div class="meta" id="meta"></div>
+      <div class="navlink"><a href="index.html">&larr; Back to the port index</a> &nbsp; <a href="operators.html">Who runs the ports</a> &nbsp; <a href="capital.html">Follow the money</a></div>
+      <div class="legend-conf">
+        <span>Source confidence:</span>
+        <span><i class="dot" style="background:var(--good)"></i>High</span>
+        <span><i class="dot" style="background:var(--warn)"></i>Medium</span>
+        <span><i class="dot" style="background:var(--crit)"></i>Low / indicative</span>
+      </div>
+    </div>
+    <button class="toggle" id="theme">Dark mode</button>
+  </header>
+
+  <div class="grid-tiles" id="tiles"></div>
+
+  <section>
+    <h2>The African freight premium <span class="pill">share of import value</span></h2>
+    <p class="note">African countries pay more to move imported goods than any other region. Over 2005 to 2014 the regional average reached 11.4% of import value, against a world average near 9%. The gap is structural, driven by low-value import mixes, thin trade volumes, weak competition on routes, and port and corridor inefficiency.</p>
+    <div class="card">
+      <div class="prem">
+        <div class="row"><div class="lab">Africa</div><div class="track"><div class="fill" style="width:95%;background:var(--p-LAGOS)">11.4%</div></div></div>
+        <div class="row"><div class="lab">World avg</div><div class="track"><div class="fill" style="width:75%;background:var(--baseline)">9.0%</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section style="margin-top:30px">
+      <h2>Global benchmark rate <span class="pill">Drewry WCI, 2026</span></h2>
+      <p class="note">The Drewry World Container Index, a composite 40ft spot rate across eight East-West lanes. West African lanes are not in it, but it sets the global baseline these ports price against.</p>
+      <div class="card"><div id="wci"></div></div>
+    </section>
+    <section style="margin-top:30px">
+      <h2>Trade-flow context</h2>
+      <p class="note">Why demand is set to rise even as ports strain.</p>
+      <div class="card" style="display:flex;flex-direction:column;gap:14px">
+        <div><div style="font-size:24px;font-weight:650">+2.4%</div><div style="font-size:12.5px;color:var(--text-2)">global seaborne trade growth, 2023 (UNCTAD)</div></div>
+        <div style="border-top:1px solid var(--grid);padding-top:14px"><div style="font-size:24px;font-weight:650">+62%</div><div style="font-size:12.5px;color:var(--text-2)">projected rise in demand for maritime freight from the AfCFTA agreement</div></div>
+        <div style="border-top:1px solid var(--grid);padding-top:14px"><div style="font-size:24px;font-weight:650">Nigeria</div><div style="font-size:12.5px;color:var(--text-2)">largest ship-owning country in Africa (UNCTAD RMT 2023)</div></div>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Logistics performance, 2023 <span class="pill">World Bank LPI, score 1–5</span></h2>
+    <p class="note">The World Bank Logistics Performance Index scores how efficiently goods move across borders. Higher is better. Weaker scores track with higher dwell times and freight cost, which is the bridge to the competitiveness index. Benin, whose port many Nigerian importers prefer, outscores Nigeria here.</p>
+    <div class="card"><div class="lpi" id="lpi"></div></div>
+  </section>
+
+  <section>
+    <h2>What this means for the seven ports</h2>
+    <p class="note" style="max-width:82ch">Freight cost is not set at sea alone. A box landing at Lagos carries the same ocean leg as one landing at Lomé or Tema, but the total cost to the importer diverges at the quay, through congestion, dwell time, charges and clearance. That is why cargo leaks from Lagos to Cotonou and Lomé, and why the port efficiency measured in the competitiveness index shows up again here as a freight-cost penalty. The global benchmark is the floor. What each port adds on top is the competitive variable.</p>
+  </section>
+
+  <section>
+    <h2>Method and limits</h2>
+    <div class="limits">
+      <b>What is here, and what a paid feed would add.</b> The global benchmark is the free Drewry World Container Index composite, which covers East-West lanes, not West African routes. True lane-level container rates into Lagos, Tema, Lomé or Dakar sit behind commercial feeds (Drewry, Xeneta, Freightos) and are not public. The freight premium is a regional average from UNCTAD, not a port-level figure. Logistics scores are the 2023 LPI, the latest edition. Côte d'Ivoire and Senegal are left blank below pending a direct pull from the LPI database rather than filled with an estimate. Every figure is flagged and sourced. This is directional market context, not a rate card.
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <div class="src">
+      <a href="https://unctad.org/rmt" target="_blank" rel="noopener">UNCTAD Review of Maritime Transport (2015, 2023, 2024, 2025)</a>
+      <a href="https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry" target="_blank" rel="noopener">Drewry World Container Index (2026 readings)</a>
+      <a href="https://lpi.worldbank.org/" target="_blank" rel="noopener">World Bank Logistics Performance Index 2023</a>
+    </div>
+  </section>
+
+  <footer>
+    An analyst's working monitor assembled from public reporting (UNCTAD, World Bank LPI, Drewry WCI readings in the trade press). Not an official statistical product. Rates and indices move; figures are dated where shown. Companion to the West African Port Intelligence index, the operator registry and the capital tracker.
+  </footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const PCOL={COTONOU:'var(--p-COTONOU)',LAGOS:'var(--p-LAGOS)',TEMA:'var(--p-TEMA)',LOME:'var(--p-LOME)',ABIDJAN:'var(--p-ABIDJAN)',DAKAR:'var(--p-DAKAR)'};
+
+/* tiles */
+$('#tiles').innerHTML=`
+  <div class="tile"><div class="k">Africa freight cost</div><div class="v">11.4%</div><div class="d">of import value (UNCTAD, 2005–14)</div></div>
+  <div class="tile"><div class="k">World average</div><div class="v">9.0%</div><div class="d">the gap Africa pays over</div></div>
+  <div class="tile"><div class="k">Drewry WCI, latest</div><div class="v">$4,468</div><div class="d">per 40ft, global composite, Sep 2026</div></div>
+  <div class="tile"><div class="k">WCI range, 2026</div><div class="v" style="font-size:22px;margin-top:12px">$1.9k–$4.5k</div><div class="d">per 40ft, swung this year</div></div>`;
+$('#meta').textContent='Free public data · UNCTAD, World Bank LPI, Drewry WCI · companion to the port index';
+
+/* WCI line chart */
+const WCI=[{d:'Jan',v:2557},{d:'Feb',v:1933},{d:'Jun',v:4166},{d:'Jul',v:4547},{d:'Sep',v:4468}];
+(function(){
+  const W=560,H=210,pl=46,pr=14,pt=14,pb=28;
+  const xs=(W-pl-pr)/(WCI.length-1), max=5000, min=0;
+  const y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
+  const x=i=>pl+i*xs;
+  let gl='',yl='';
+  [0,1000,2000,3000,4000,5000].forEach(g=>{const yy=y(g);gl+=`<line class="gl" x1="${pl}" y1="${yy}" x2="${W-pr}" y2="${yy}"/>`;yl+=`<text class="ax" x="${pl-8}" y="${yy+4}" text-anchor="end">$${g/1000?g/1000+'k':0}</text>`;});
+  const pts=WCI.map((p,i)=>`${x(i)},${y(p.v)}`).join(' ');
+  const dots=WCI.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.v)}" r="3.5" fill="var(--accent)"/><text class="ax" x="${x(i)}" y="${H-10}" text-anchor="middle">${p.d}</text><text x="${x(i)}" y="${y(p.v)-9}" text-anchor="middle" style="fill:var(--text-1);font-size:11px;font-weight:650">$${(p.v/1000).toFixed(1)}k</text>`).join('');
+  $('#wci').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Drewry World Container Index 2026">${gl}${yl}<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts}"/>${dots}</svg><div style="font-size:11.5px;color:var(--text-2);margin-top:6px">Sampled Drewry WCI composite readings, 2026. Not continuous; points mark reported weeks.</div>`;
+})();
+
+/* LPI bars */
+const LPI=[
+  {c:'Benin',port:'COTONOU',rank:66,score:2.9,conf:'high'},
+  {c:'Nigeria',port:'LAGOS',rank:88,score:2.6,conf:'high'},
+  {c:'Ghana',port:'TEMA',rank:97,score:2.5,conf:'high'},
+  {c:'Togo',port:'LOME',rank:97,score:2.5,conf:'high'},
+  {c:'Côte d’Ivoire',port:'ABIDJAN',rank:null,score:null,conf:'low'},
+  {c:'Senegal',port:'DAKAR',rank:null,score:null,conf:'low'}
+];
+$('#lpi').innerHTML=LPI.map(r=>{
+  const w=r.score?Math.round((r.score/5)*100):0;
+  const bar=r.score?`<div class="fill" style="width:${w}%;background:${PCOL[r.port]}"></div>`:'';
+  const sc=r.score?`#${r.rank} of 139 · ${r.score.toFixed(1)}`:'pull from LPI database';
+  return `<div class="row"><div class="cn"><span class="pdot" style="background:${PCOL[r.port]}"></span>${r.c}</div><div class="track">${bar}</div><div class="sc ${r.score?'':'na'}">${sc}</div></div>`;
+}).join('');
+
+/* theme */
+const root=document.documentElement;
+try{const t=localStorage.getItem('wam-theme');if(t)root.setAttribute('data-theme',t);}catch(e){}
+function syncTheme(){$('#theme').textContent=root.getAttribute('data-theme')==='dark'?'Light mode':'Dark mode';}
+$('#theme').onclick=()=>{const d=root.getAttribute('data-theme')==='dark';root.setAttribute('data-theme',d?'light':'dark');try{localStorage.setItem('wam-theme',d?'light':'dark');}catch(e){}syncTheme();};
+syncTheme();
+</script>
+</body>
+</html>
