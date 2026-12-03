@@ -6,7 +6,7 @@ efficiency, congestion, infrastructure, cost and landlocked-corridor trade
 flows, loads it into a DuckDB warehouse, models it with dbt, and feeds a
 dashboard and a written report.
 
-<img width="2880" height="1542" alt="image" src="https://github.com/user-attachments/assets/963b3b40-ee9a-49a5-b252-9aafb6c5f5ee" />
+<img width="1436" height="776" alt="image" src="https://github.com/user-attachments/assets/77887d5f-2e73-4c54-a9e1-ca8931010e60" />
 
 
 ## What's here
