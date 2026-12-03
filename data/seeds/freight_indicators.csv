@@ -1,0 +1,16 @@
+metric,scope,port_id,value,unit,period,source_id,confidence,notes
+freight_cost_import_share,Africa,,11.4,percent,2005-2014,unctad,high,Highest of any region
+freight_cost_import_share,World,,9.0,percent,2005-2014,unctad,high,World average
+wci_composite,Global,,2557,usd_per_40ft,2026-01,drewry,high,Drewry World Container Index
+wci_composite,Global,,1933,usd_per_40ft,2026-02,drewry,high,Year low
+wci_composite,Global,,4166,usd_per_40ft,2026-06,drewry,high,22-month high
+wci_composite,Global,,4547,usd_per_40ft,2026-07,drewry,high,Peak-season level
+wci_composite,Global,,4468,usd_per_40ft,2026-09,drewry,high,Latest reading
+lpi_score,Benin,COTONOU,2.9,index_1_5,2023,worldbank_lpi,high,Rank 66 of 139
+lpi_score,Nigeria,LAGOS,2.6,index_1_5,2023,worldbank_lpi,high,Rank 88 of 139
+lpi_score,Ghana,TEMA,2.5,index_1_5,2023,worldbank_lpi,high,Rank 97 of 139
+lpi_score,Togo,LOME,2.5,index_1_5,2023,worldbank_lpi,high,Rank 97 of 139
+lpi_score,Cote d'Ivoire,ABIDJAN,,index_1_5,2023,worldbank_lpi,low,Pull from LPI database
+lpi_score,Senegal,DAKAR,,index_1_5,2023,worldbank_lpi,low,Pull from LPI database
+seaborne_trade_growth,Global,,2.4,percent,2023,unctad,high,UNCTAD RMT 2024
+afcfta_freight_demand,Africa,,62,percent,projection,unctad,medium,Projected rise in maritime freight demand
